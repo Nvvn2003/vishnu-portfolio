@@ -4,13 +4,14 @@
   const hero = document.querySelector(".hero.pst");
   if (!hero) return;
   const name = hero.querySelector(".pst__name");
-  const lines = [...name.querySelectorAll(".pst__l > span")];
+  const lines = name ? [...name.querySelectorAll(".pst__l > span")] : [];
   const me = hero.querySelector(".pst__me");
   const foot = hero.querySelector(".pst__foot");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ASPECT = 882 / 1600; // cut-out height / width
 
   function layout() {
+    if (!name) return; // covers without the giant name size their own text (cover-b.js)
     const W = name.clientWidth, H = hero.clientHeight, mobile = innerWidth <= 800;
     // 1. both lines share one size: as wide as the page allows, capped by height
     name.style.fontSize = "100px";
@@ -72,6 +73,7 @@
     else wallSeen = true;
     if (!reduce) (function paste() {
       requestAnimationFrame(paste);
+      if ((paste.n = (paste.n || 0) + 1) % 5) return;
       if (!wallSeen || document.documentElement.classList.contains("wlb-lock")) return;
       const s = wallStage.getBoundingClientRect(); let n = 0;
       for (const el of tiles) {
@@ -82,7 +84,65 @@
     })();
   }
 
+  // the halo: letters ride the paper ribbon one by one. They read normally at the front, get squeezed as
+  // they turn the side, flip over at the twist, and come back along the back upside down (one-sided ribbon).
+  let heroSeen = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { heroSeen = es[0].isIntersecting; }).observe(hero);
+  const fig = hero.querySelector(".pst__fig[data-ring]");
+  if (fig) {
+    const G = JSON.parse(fig.dataset.ring), NS = "http://www.w3.org/2000/svg";
+    const front = hero.querySelector(".pst__ring--front .pst__glyphs"), back = hero.querySelector(".pst__ring--back .pst__glyphs");
+    const TEXT = "I’M IN THE BUSINESS OF MAKING BRANDS IMPOSSIBLE TO IGNORE • BRAND STRATEGY • VISUAL IDENTITY • ART DIRECTION • CAMPAIGNS • SOCIAL & CONTENT DESIGN • CREATIVE DIRECTION • 5+ YEARS • 300+ PROJECTS • 5,000+ CREATIVE ASSETS • ";
+    const a = (G.tilt * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const P = 2 * Math.PI * G.R, base = G.font * 0.35;
+    let glyphs = [], s0 = 0;
+    const build = () => {
+      front.textContent = ""; back.textContent = "";
+      const probe = document.createElementNS(NS, "text"); probe.setAttribute("class", "pst__glyph"); front.appendChild(probe);
+      const width = {};
+      for (const ch of new Set(TEXT)) { probe.textContent = ch === " " ? " " : ch; width[ch] = probe.getComputedTextLength(); }
+      probe.remove();
+      const L = [...TEXT].reduce((s, ch) => s + width[ch] + G.ls, 0);
+      const n = Math.max(1, Math.round(P / L)), extra = (P - n * L) / (n * TEXT.length); // the sentence fits the loop exactly
+      glyphs = []; let s = 0;
+      for (let k = 0; k < n; k++) for (const ch of TEXT) {
+        const adv = width[ch] + G.ls + extra;
+        if (ch !== " ") { const el = document.createElementNS(NS, "text"); el.setAttribute("class", "pst__glyph"); el.textContent = ch; glyphs.push({ el, s: s + adv / 2, w: width[ch], side: "" }); }
+        s += adv;
+      }
+      place();
+    };
+    const place = () => {
+      for (const g of glyphs) {
+        const sc = (((s0 + g.s) % P) + P) % P, t = Math.PI - sc / G.R;       // start at the left side, run along the front
+        const sn = Math.sin(t), cs = Math.cos(t), p = 1 + G.k * sn;
+        const c = Math.tanh(sn / G.tw) / Math.tanh(1 / G.tw);
+        const x0 = G.R * cs, y0 = G.ry * sn;
+        const cx = G.cx + x0 * ca - y0 * sa, cy = G.cy + x0 * sa + y0 * ca;   // where on the ribbon
+        let Xx = sn, Xy = -(G.ry / G.R) * cs; [Xx, Xy] = [(Xx * ca - Xy * sa) * p, (Xx * sa + Xy * ca) * p]; // along the ribbon (squeezed at the sides)
+        const Dx = -sa * c * p, Dy = ca * c * p;                              // across the ribbon (flips at the twist)
+        const ox = cx - Xx * (g.w / 2) + Dx * base, oy = cy - Xy * (g.w / 2) + Dy * base;
+        g.el.setAttribute("transform", `matrix(${Xx.toFixed(4)} ${Xy.toFixed(4)} ${Dx.toFixed(4)} ${Dy.toFixed(4)} ${ox.toFixed(1)} ${oy.toFixed(1)})`);
+        const side = sn >= 0 ? "f" : "b";
+        if (side !== g.side) { (side === "f" ? front : back).appendChild(g.el); g.side = side; }
+      }
+    };
+    build();
+    if (document.fonts) document.fonts.ready.then(build);
+    if (!reduce) {
+      let last = performance.now();
+      (function turn(now) {
+        requestAnimationFrame(turn);
+        if (now - last < 32 || !heroSeen) return;                    // ~30 fps, and only while you can see it
+        const dt = Math.min(now - last, 64); last = now;
+        s0 -= dt * 0.07; place();                                     // front slides right→left, so new words arrive on the right and read left→right
+      })(last);
+    }
+  }
+
+
   if (reduce) return;
+
 
   // Selected Work: the wall keeps its own pace, speeds up while you scroll down
   // and runs backwards for a moment when you scroll up
@@ -108,8 +168,10 @@
   (function f() {
     requestAnimationFrame(f);
     if (scrollY > innerHeight * 1.2) return;
+    if (Math.abs(tx - x) + Math.abs(ty - y) < 0.0005 && sy === f.sy) return;      // nothing changed: skip
+    f.sy = sy;
     x += (tx - x) * 0.07; y += (ty - y) * 0.07;
-    name.style.transform = `translate3d(${(-x * 22).toFixed(2)}px, ${(-y * 10 + sy * 0.35).toFixed(2)}px, 0)`;
+    if (name) name.style.transform = `translate3d(${(-x * 22).toFixed(2)}px, ${(-y * 10 + sy * 0.35).toFixed(2)}px, 0)`;
     me.style.translate = `${(x * 12).toFixed(2)}px 0px`; // sideways only: you stay planted on the bottom edge
   })();
 })();

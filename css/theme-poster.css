@@ -19,9 +19,59 @@
 .pst__l + .pst__l { margin-top: 0.02em; }
 
 /* you: always the top layer of the cover */
-.pst__me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: min(118vw, 140svh); transform: translateX(-50%); pointer-events: none; }
+.pst__me { position: absolute; z-index: 2; left: 50%; bottom: -14px; width: min(118vw, 140svh); transform: translateX(-50%); pointer-events: none; }
 .pst__me img { display: block; width: 100%; height: auto; max-width: none; }
-.pst__body { position: relative; display: block; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+.pst__body { position: relative; display: block; }
+
+/* you, in layers (same photo each time, each layer shows only its own part):
+   body without arms → back of the ring → left arm, right arm → head → front of the ring */
+.pst__fig { position: relative; transform-origin: 50% 100%; will-change: transform; }
+.pst__base, .pst__arm { filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+.pst__arm, .pst__ring { will-change: transform; }      /* each moving piece on its own layer, so one moving never repaints the others */
+.pst__base { clip-path: polygon(38.5% 0, 61.5% 0, 61.5% 72%, 100% 72%, 100% 100%, 0 100%, 0 72%, 38.5% 72%); }
+.pst__me .pst__arm, .pst__me .pst__head { position: absolute; inset: 0; }
+.pst__arm--l { clip-path: polygon(0 0, 39.7% 0, 39.7% 72%, 0 72%); transform-origin: 38.75% 42%; }
+.pst__arm--r { clip-path: polygon(60.3% 0, 100% 0, 100% 72%, 60.3% 72%); transform-origin: 61.25% 42%; }
+.pst__head { clip-path: polygon(43% 0, 56.5% 0, 56.5% 40%, 43% 40%); }
+
+/* the ring of words: a tilted loop round you. The back half is thinner and a touch faded
+   (further away); the front half is thicker, with a shadow falling on you (closer). */
+.pst__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pst__band { fill: var(--on); }                                   /* the ribbon's face */
+.pst__ring--back .pst__band { fill: #34312a; }                    /* its other face, seen at the back: a shade lighter, further away */
+.pst__edge { fill: none; stroke: var(--acc); stroke-width: 6; }    /* thin yellow edges */
+.pst__glyph { fill: var(--acc); font: 900 56px var(--fd); }
+.pst__ring--back .pst__glyph { opacity: 0.75; }
+.pst__ring--shade { filter: blur(14px); opacity: 0.3; }    /* the halo's shadow: a still, blurred copy of the band, painted once */
+.pst__ring--shade .pst__band { fill: #000; }
+
+/* the big name behind you: tone-on-tone (darker yellow), so it sits back and you come forward */
+.pst__name { color: #d9ad00; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pst__fig { animation: pst-breathe 7s ease-in-out infinite; }
+  .pst__arm--l { animation: pst-arm-l 6s ease-in-out infinite; }
+  .pst__arm--r { animation: pst-arm-r 6s ease-in-out -0.35s infinite; }
+}
+/* the whole arm, from the shoulder: open wider, ease back, a small settle */
+@keyframes pst-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(1.5deg); }
+  55% { transform: rotate(-0.5deg); }
+  75% { transform: rotate(0.4deg); }
+}
+@keyframes pst-arm-r {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-1.5deg); }
+  55% { transform: rotate(0.5deg); }
+  75% { transform: rotate(-0.4deg); }
+}
+/* a slow breath: you stay the same size, just a few pixels of lift and sway */
+@keyframes pst-breathe {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-0.4%) rotate(-0.25deg); }
+  70% { transform: translateY(-0.15%) rotate(0.2deg); }
+}
 
 /* tagline + button sit in the clear corners, below the arms; behind you if they ever meet */
 .pst__foot { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(1.25rem, 3.5vh, 2.25rem);
@@ -66,6 +116,7 @@ html.is-loaded .pst__me { transform: translate(-50%, 0) !important; opacity: 1 !
 .t-poster .stat__label { color: var(--on); opacity: 0.75; }
 
 /* ---------- bands: black band leads on this version ---------- */
+.t-poster .hero + .bands { height: clamp(10rem, 16vw, 15rem); } /* just tall enough: the two strips sit centred, no dead space */
 .t-poster .band--y { background: var(--on); color: var(--acc); }
 .t-poster .band--o { background: var(--acc); -webkit-text-stroke-color: var(--on); }
 .t-poster .band--o .band__track b { color: var(--on); }
@@ -139,3 +190,15 @@ html.is-loaded .pst__me { transform: translate(-50%, 0) !important; opacity: 1 !
 .t-poster .ww__tile::after { box-shadow: none; }
 .t-poster .ww__tile.is-stuck::before { opacity: 1; scale: 1; }
 @media (prefers-reduced-motion: reduce) { .t-poster .ww__tile::before { transition: none; } }
+
+/* ---------- services: the whole section fits one screen (desktop / laptop) ---------- */
+@media (min-width: 800px) and (min-height: 560px) {
+  .t-poster .services { height: 100svh; display: flex; flex-direction: column;
+    padding-top: calc(var(--navh) + 1.5svh); padding-bottom: 3.5svh; }
+  .t-poster .services .head { margin-bottom: 2.5svh; row-gap: 1svh; flex: none; }
+  .t-poster .services .head__title { font-size: min(11vw, 16svh); white-space: nowrap; }
+  .t-poster .services .svc { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .t-poster .services .svc__row { flex: 1; min-height: 0; padding: 0; }
+  .t-poster .services .svc__name { font-size: min(5.6vw, 6.6svh); }
+  .t-poster .services .svc__desc { font-size: min(1rem, 1.9svh); line-height: 1.35; }
+}

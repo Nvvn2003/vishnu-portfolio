@@ -168,17 +168,22 @@
   const bands = $$(".band__track");
   if (bands.length && !reduce) {
     bands.forEach((t) => { t.innerHTML += t.innerHTML; });
-    const pos = bands.map(() => 0); let boost = 0, lastS = scrollY;
+    const pos = bands.map(() => 0); let boost = 0, lastS = scrollY, halves = [], seen = true;
+    const measure = () => { halves = bands.map((t) => t.scrollWidth / 2); };   // measured once, not every frame
+    measure(); addEventListener("resize", measure); if (document.fonts) document.fonts.ready.then(measure);
+    const wrap = bands[0].closest(".bands");
+    if (wrap && "IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(wrap);
     const step = () => {
+      requestAnimationFrame(step);
       const v = scrollY - lastS; lastS = scrollY;
       boost += (Math.max(-30, Math.min(30, v)) - boost) * 0.1;
+      if (!seen) return;                                                         // off screen: do nothing
       bands.forEach((t, i) => {
-        const half = t.scrollWidth / 2; const dir = i % 2 ? 1 : -1;
+        const half = halves[i] || 1, dir = i % 2 ? 1 : -1;
         pos[i] += dir * (0.6 + Math.abs(boost) * 0.5);
         if (pos[i] <= -half) pos[i] += half; if (pos[i] > 0) pos[i] -= half;
-        t.style.transform = `translate3d(${pos[i]}px,0,0)`;
+        t.style.transform = `translate3d(${pos[i].toFixed(1)}px,0,0)`;
       });
-      requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
@@ -219,9 +224,13 @@
     root.classList.add("has-cursor");
     const cur = $(".cursor");
     let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    const loop = () => { cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
-    loop();
+    let running = false;
+    const loop = () => {
+      cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.3) requestAnimationFrame(loop); else running = false; // at rest: stop
+    };
+    addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; if (!running) { running = true; requestAnimationFrame(loop); } }, { passive: true });
     document.addEventListener("mouseover", (e) => { if (e.target.closest("a, button, .svc__row, .penrose")) cur.classList.add("is-hover"); });
     document.addEventListener("mouseout", (e) => { if (e.target.closest("a, button, .svc__row, .penrose")) cur.classList.remove("is-hover"); });
     $$("[data-magnetic]").forEach((el) => {
