@@ -9,14 +9,16 @@ automatically within a minute or two.
 ```
 index.html            the homepage
 css/
-  styles.css          how the whole site looks (colours, fonts, layout)
-  about-spread.css    the About section with the overhead desk photo
+  site.css            how the whole site looks (colours, fonts, layout)
+  theme-poster.css    the yellow poster look: cover, stats strip, pasted work wall
+  about.css           the About section with the portrait
 js/
-  main.js             menu, scrolling, animations, page transitions
+  site.js             menu, scrolling, animations, number count-ups
+  theme-poster.js     sizes your name on the cover; makes the work prints fly in and stick
   works-wall.js       the "Selected Work" wall and its full-size previews
   fun.js              hidden easter eggs
 assets/
-  about/              the About photo (a large and a small version)
+  about/              the About portrait (a large and a small version)
   gallery/            the original, full-quality files of the work
   wall/               what the work wall shows: tile/ small tiles,
                       full/ the sharp versions, plus the cut-out of you
@@ -46,6 +48,6 @@ messages through FormSubmit to the address in the form's `action`. If you change
 - also change `formsubmit.co` in `vercel.json` if you switch to a different form service,
   or browsers will block the form
 
-**Replace the About photo**
-The text in the About section is positioned to sit in the empty floor of the current
-photo. A different photo needs those positions redone, or text will land on top of it.
+**Change the numbers strip**
+In `index.html`, search for `data-count`. The number is what it counts up to; `data-suffix`
+is what follows it (like `+` or `M+`). Write the number without commas — the site adds them.

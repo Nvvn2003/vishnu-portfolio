@@ -5,137 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vishnu Vardhan Naidu Nakkella — Creative & Marketing Consultant</title>
   <meta name="description" content="Vishnu Vardhan Naidu Nakkella — Creative & Marketing Consultant. I make brands impossible to ignore. Brand strategy, visual identity, and marketing campaigns." />
+  <meta name="theme-color" content="#ffd400" />
 
-  <!-- Open Graph / social preview -->
   <meta property="og:title" content="Vishnu Vardhan Naidu Nakkella — Creative & Marketing Consultant" />
   <meta property="og:description" content="I make brands impossible to ignore." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/about-spread.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/theme-poster.css" />
 </head>
-<body>
-  <!-- Texture + cursor spotlight layers -->
+<body class="t-poster">
   <div class="grain" aria-hidden="true"></div>
-  <div class="spotlight" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <!-- Custom cursor (hidden on touch via CSS) -->
-  <div class="cursor" aria-hidden="true">
-    <span class="cursor__label">View</span>
-  </div>
-  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
 
-  <!-- Page load curtain (the "Invincible" entrance) -->
+  <!-- LOADER — counts to 100, then a yellow panel wipes the page open -->
   <div class="loader" aria-hidden="true">
-    <span class="loader__name">VISHNU</span>
+    <span class="loader__name">Vishnu Vardhan Naidu Nakkella</span>
+    <span class="loader__count"><b>000</b></span>
+    <span class="loader__wipe"></span>
   </div>
 
   <!-- NAV -->
   <header class="nav">
-    <a href="#top" class="nav__logo" data-magnetic>
-      VVN<span class="nav__dot">.</span>
-    </a>
+    <a href="#top" class="nav__logo" data-magnetic>VVN<span class="nav__dot">.</span></a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#work" class="nav__link">Work</a>
-      <a href="#services" class="nav__link">Services</a>
-      <a href="#experience" class="nav__link">Experience</a>
-      <a href="#about" class="nav__link">About</a>
-      <a href="#contact" class="nav__cta" data-magnetic>Let's talk</a>
+      <a href="#work" class="nav__link"><span data-text="Work">Work</span></a>
+      <a href="#services" class="nav__link"><span data-text="Services">Services</span></a>
+      <a href="#experience" class="nav__link"><span data-text="Experience">Experience</span></a>
+      <a href="#about" class="nav__link"><span data-text="About">About</span></a>
     </nav>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
+    <a href="#contact" class="nav__cta" data-magnetic>Let's talk</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
     </button>
   </header>
 
-  <!-- MOBILE MENU -->
-  <div class="menu" aria-hidden="true">
-    <a href="#work" class="menu__link">Work</a>
-    <a href="#services" class="menu__link">Services</a>
-    <a href="#process" class="menu__link">Process</a>
-    <a href="#experience" class="menu__link">Experience</a>
-    <a href="#about" class="menu__link">About</a>
-    <a href="#contact" class="menu__link">Contact</a>
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav aria-label="Menu">
+      <a href="#work" class="menu__link"><i>01</i>Work</a>
+      <a href="#services" class="menu__link"><i>02</i>Services</a>
+      <a href="#process" class="menu__link"><i>03</i>Process</a>
+      <a href="#experience" class="menu__link"><i>04</i>Experience</a>
+      <a href="#about" class="menu__link"><i>05</i>About</a>
+      <a href="#contact" class="menu__link"><i>06</i>Contact</a>
+    </nav>
+    <a class="menu__mail" href="mailto:wheeeshnu.gfx@gmail.com">wheeeshnu.gfx@gmail.com</a>
   </div>
 
   <main id="top">
 
-    <!-- HERO -->
-    <section class="hero">
-      <p class="hero__eyebrow" data-reveal>
-        <span class="dot"></span> Vishnu Vardhan Naidu Nakkella — Creative &amp; Marketing Consultant
-      </p>
-
-      <h1 class="hero__title">
-        <span class="line"><span class="word">MAKING</span></span>
-        <span class="line"><span class="word">BRANDS</span></span>
-        <span class="line"><span class="word accent">IMPOSSIBLE</span></span>
-        <span class="line"><span class="word">TO IGNORE.</span></span>
+    <!-- HERO: POSTER. Yellow, giant name behind you, nothing in front of you. -->
+    <section class="hero pst" id="hero" aria-labelledby="heroName">
+      <div class="pst__meta" data-hero-in>
+        <span>Creative &amp; Marketing Consultant</span>
+        <span>Design × Marketing</span>
+        <span>5+ years · 300+ projects</span>
+      </div>
+      <h1 class="pst__name" id="heroName" aria-label="Vishnu Nakkella. Making brands impossible to ignore.">
+        <span class="pst__l" aria-hidden="true"><span>VISHNU</span></span>
+        <span class="pst__l" aria-hidden="true"><span>NAKKELLA</span></span>
       </h1>
-
-      <div class="hero__bottom">
-        <p class="hero__lede" data-reveal>
-          Five years turning ideas into identities — and identities into outcomes.
-          I sit where <em>design</em> meets <em>marketing</em>, so your brand walks
-          into every room like it owns it.
-        </p>
-        <a href="#work" class="btn" data-magnetic data-reveal>
-          <span>See the work</span>
+      <div class="pst__me">
+        <img class="pst__body" alt="Vishnu Nakkella in a navy suit, smiling, arms open wide" src="assets/wall/vishnu-presenting-1600.png" width="1600" height="882" fetchpriority="high" />
+      </div>
+      <div class="pst__foot">
+        <p class="pst__line" data-hero-in>Making brands <br />impossible to ignore.</p>
+        <a href="#work" class="btn btn--ink pst__btn" data-magnetic data-hero-in>
+          <span class="btn__t" data-text="See the work">See the work</span>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-
     </section>
 
-    <!-- MARQUEE -->
-    <section class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Brand Strategy</span><span class="sep">✦</span>
-        <span>Visual Identity</span><span class="sep">✦</span>
-        <span>Art Direction</span><span class="sep">✦</span>
-        <span>Campaigns</span><span class="sep">✦</span>
-        <span>Social &amp; Content</span><span class="sep">✦</span>
-        <span>Creative Direction</span><span class="sep">✦</span>
-        <span>Brand Strategy</span><span class="sep">✦</span>
-        <span>Visual Identity</span><span class="sep">✦</span>
-        <span>Art Direction</span><span class="sep">✦</span>
-        <span>Campaigns</span><span class="sep">✦</span>
-        <span>Social &amp; Content</span><span class="sep">✦</span>
-        <span>Creative Direction</span><span class="sep">✦</span>
-      </div>
+    <!-- MARQUEE — two bands crossing, speed follows your scroll -->
+    <section class="bands" aria-label="What I do, in short">
+      <div class="band band--y"><div class="band__track">
+        <span>Brand Strategy</span><b>✦</b><span>Visual Identity</span><b>✦</b><span>Art Direction</span><b>✦</b><span>Campaigns</span><b>✦</b><span>Social &amp; Content</span><b>✦</b><span>Creative Direction</span><b>✦</b>
+      </div></div>
+      <div class="band band--o" aria-hidden="true"><div class="band__track">
+        <span>Impossible to ignore</span><b>✦</b><span>Impossible to ignore</span><b>✦</b><span>Impossible to ignore</span><b>✦</b><span>Impossible to ignore</span><b>✦</b>
+      </div></div>
     </section>
 
     <!-- STATS -->
-    <section class="stats">
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="5" data-suffix="+">0</span>
-        <span class="stat__label">Years in the creative field</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="150" data-suffix="+">0</span>
-        <span class="stat__label">Projects delivered</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="2000" data-suffix="+">0</span>
-        <span class="stat__label">Creative assets produced</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="5" data-suffix="M+">0</span>
-        <span class="stat__label">Impressions driven</span>
-      </div>
+    <section class="stats" aria-label="In numbers">
+      <div class="stat" data-reveal><span class="stat__num" data-count="5" data-suffix="+">5+</span><span class="stat__label">Years in the creative field</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="300" data-suffix="+">300+</span><span class="stat__label">Projects delivered</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="5000" data-suffix="+">5,000+</span><span class="stat__label">Creative assets produced</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="5" data-suffix="M+">5M+</span><span class="stat__label">Impressions driven</span></div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section gallery" id="work">
-      <div class="section__head">
-        <span class="section__index">01</span>
-        <h2 class="section__title" data-reveal>Selected<br/><span class="accent">Work</span></h2>
-        <p class="section__note" data-reveal>
-          A living wall of the work — identities, art direction, packaging, campaigns
-          and motion. Hover to pause it; click any piece to open it full-size.
+    <!-- WORK -->
+    <section class="section work" id="work">
+      <div class="head">
+        <span class="head__no">01</span>
+        <h2 class="head__title"><span class="split">Selected</span> <span class="split acc">Work</span></h2>
+        <p class="head__note" data-reveal>
+          A living wall of the work: identities, art direction, packaging and campaigns.
+          Hover to pause it; click any piece to open it full-size.
         </p>
       </div>
 
@@ -143,304 +117,178 @@
       <div class="ww" id="worksWall">
         <div class="ww__stage">
           <div class="ww__track"></div>
-          <div class="ww__shade" aria-hidden="true"></div>
-          <!-- three layers — arms behind, body in front — so the hands can float -->
-          <div class="ww__person"><div class="ww__person-in"><div class="ww__person-stack">
-            <img class="ww__arm ww__arm--l" alt="" aria-hidden="true"
-                 src="assets/wall/vishnu-arm-left-1600.png"
-                 srcset="assets/wall/vishnu-arm-left-900.png 900w, assets/wall/vishnu-arm-left-1600.png 1600w"
-                 sizes="(max-width: 600px) 100vw, (max-width: 1000px) 70vw, min(55vw, 820px)"
-                 width="1600" height="882" />
-            <img class="ww__arm ww__arm--r" alt="" aria-hidden="true"
-                 src="assets/wall/vishnu-arm-right-1600.png"
-                 srcset="assets/wall/vishnu-arm-right-900.png 900w, assets/wall/vishnu-arm-right-1600.png 1600w"
-                 sizes="(max-width: 600px) 100vw, (max-width: 1000px) 70vw, min(55vw, 820px)"
-                 width="1600" height="882" />
-            <img class="ww__body"
-                 src="assets/wall/vishnu-body-1600.png"
-                 srcset="assets/wall/vishnu-body-900.png 900w, assets/wall/vishnu-body-1600.png 1600w"
-                 sizes="(max-width: 600px) 100vw, (max-width: 1000px) 70vw, min(55vw, 820px)"
-                 width="1600" height="882"
-                 alt="Vishnu Nakkella in a navy suit, arms open, standing in front of his work" />
-          </div></div></div>
-          <div class="ww__floor" aria-hidden="true"></div>
+          
+          
         </div>
       </div>
-
     </section>
 
     <!-- SERVICES -->
     <section class="section services" id="services">
-      <div class="section__head">
-        <span class="section__index">02</span>
-        <h2 class="section__title" data-reveal>What I<br/><span class="accent">Do</span></h2>
-        <p class="section__note" data-reveal>
-          I package five years of design under a consultant's lens — strategy
-          first, craft always, results on the table.
+      <div class="head">
+        <span class="head__no">02</span>
+        <h2 class="head__title"><span class="split">What I</span> <span class="split acc">Do</span></h2>
+        <p class="head__note" data-reveal>
+          Five years of design under a consultant's lens: strategy first, craft always,
+          results on the table.
         </p>
       </div>
 
-      <div class="services__list">
-        <article class="service" data-reveal>
-          <span class="service__no">01</span>
-          <h3 class="service__name">Brand Strategy &amp; Positioning</h3>
-          <p class="service__desc">Audience, voice, and the angle that makes you the obvious choice. The thinking before the pretty.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__no">02</span>
-          <h3 class="service__name">Visual Identity &amp; Art Direction</h3>
-          <p class="service__desc">Logos, systems, type, and the rules that keep a brand consistent and unmistakable everywhere.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__no">03</span>
-          <h3 class="service__name">Marketing &amp; Campaigns</h3>
-          <p class="service__desc">Concepts that travel — launches, ads, and campaigns engineered to be seen, shared, and remembered.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__no">04</span>
-          <h3 class="service__name">Social &amp; Content Design</h3>
-          <p class="service__desc">Scroll-stopping content systems and templates that keep a brand loud across every feed.</p>
-        </article>
-        <article class="service" data-reveal>
-          <span class="service__no">05</span>
-          <h3 class="service__name">Creative Direction &amp; Consulting</h3>
-          <p class="service__desc">A second brain for founders and teams — direction, critique, and a plan that ties creative to growth.</p>
-        </article>
-      </div>
+      <ol class="svc">
+        <li class="svc__row" data-reveal>
+          <span class="svc__no">01</span>
+          <h3 class="svc__name">Brand Strategy &amp; Positioning</h3>
+          <p class="svc__desc">Audience, voice, and the angle that makes you the obvious choice. The thinking before the pretty.</p>
+        </li>
+        <li class="svc__row" data-reveal>
+          <span class="svc__no">02</span>
+          <h3 class="svc__name">Visual Identity &amp; Art Direction</h3>
+          <p class="svc__desc">Logos, systems, type, and the rules that keep a brand consistent and unmistakable everywhere.</p>
+        </li>
+        <li class="svc__row" data-reveal>
+          <span class="svc__no">03</span>
+          <h3 class="svc__name">Marketing &amp; Campaigns</h3>
+          <p class="svc__desc">Concepts that travel: launches, ads, and campaigns engineered to be seen, shared, and remembered.</p>
+        </li>
+        <li class="svc__row" data-reveal>
+          <span class="svc__no">04</span>
+          <h3 class="svc__name">Social &amp; Content Design</h3>
+          <p class="svc__desc">Scroll-stopping content systems and templates that keep a brand loud across every feed.</p>
+        </li>
+        <li class="svc__row" data-reveal>
+          <span class="svc__no">05</span>
+          <h3 class="svc__name">Creative Direction &amp; Consulting</h3>
+          <p class="svc__desc">A second brain for founders and teams: direction, critique, and a plan that ties creative to growth.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- PROCESS -->
-    <section class="section process" id="process">
-      <div class="section__head">
-        <span class="section__index">03</span>
-        <h2 class="section__title" data-reveal>The<br/><span class="accent">Process</span></h2>
-        <p class="section__note" data-reveal>
-          You asked to show the process. Here's how the work actually happens —
-          built to be clear for clients, not just for designers.
-        </p>
-      </div>
-
-      <div class="process__list">
-        <article class="step" data-reveal>
-          <span class="step__no">01</span>
-          <h3 class="step__name">Discover</h3>
-          <p class="step__desc">Dig into the business, audience, and competitors. Find the gap nobody else is using.</p>
-        </article>
-        <article class="step" data-reveal>
-          <span class="step__no">02</span>
-          <h3 class="step__name">Define</h3>
-          <p class="step__desc">Lock positioning, message, and direction. Agree on what "winning" looks like.</p>
-        </article>
-        <article class="step" data-reveal>
-          <span class="step__no">03</span>
-          <h3 class="step__name">Create</h3>
-          <p class="step__desc">Design the identity and assets — sketches, iterations, and the bold final cut.</p>
-        </article>
-        <article class="step" data-reveal>
-          <span class="step__no">04</span>
-          <h3 class="step__name">Launch</h3>
-          <p class="step__desc">Roll it out across channels, measure what moves, and refine for the long game.</p>
-        </article>
+    <!-- PROCESS — pinned, slides sideways as you scroll on wide screens -->
+    <section class="process" id="process">
+      <div class="process__pin">
+        <div class="process__head">
+          <span class="head__no">03</span>
+          <h2 class="head__title"><span class="split">The</span> <span class="split acc">Process</span></h2>
+          <p class="head__note">How the work actually happens, built to be clear for clients, not just for designers.</p>
+          <div class="process__bar" aria-hidden="true"><span></span></div>
+        </div>
+        <ol class="process__track">
+          <li class="step"><span class="step__no" aria-hidden="true">01</span><h3 class="step__name">Discover</h3><p class="step__desc">Dig into the business, audience, and competitors. Find the gap nobody else is using.</p></li>
+          <li class="step"><span class="step__no" aria-hidden="true">02</span><h3 class="step__name">Define</h3><p class="step__desc">Lock positioning, message, and direction. Agree on what "winning" looks like.</p></li>
+          <li class="step"><span class="step__no" aria-hidden="true">03</span><h3 class="step__name">Create</h3><p class="step__desc">Design the identity and assets: sketches, iterations, and the bold final cut.</p></li>
+          <li class="step"><span class="step__no" aria-hidden="true">04</span><h3 class="step__name">Launch</h3><p class="step__desc">Roll it out across channels, measure what moves, and refine for the long game.</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section class="section experience" id="experience">
-      <div class="section__head">
-        <span class="section__index">04</span>
-        <h2 class="section__title" data-reveal>Work<br/><span class="accent">Experience</span></h2>
-        <p class="section__note" data-reveal>
-          Where the design-meets-marketing thinking has actually shipped — across
+      <div class="head">
+        <span class="head__no">04</span>
+        <h2 class="head__title"><span class="split">Work</span> <span class="split acc">Experience</span></h2>
+        <p class="head__note" data-reveal>
+          Where the design-meets-marketing thinking has actually shipped, across
           startups, agencies, and student enterprises.
         </p>
       </div>
 
-      <div class="timeline">
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Vice Head of Marketing</h3>
-              <span class="exp__org">JET ESCP · Junior Enterprise</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">Aug 2025 — Jul 2026</span>
-              <span class="exp__place">Madrid &amp; Paris</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Marketing Intern</h3>
-              <span class="exp__org">Pococare · B2B Health-Tech</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">Jun 2025 — Aug 2025</span>
-              <span class="exp__place">Bengaluru, India</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Lead Graphic Designer &amp; Project Manager</h3>
-              <span class="exp__org">Poster Boy Ads</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">Apr 2024 — Sep 2024</span>
-              <span class="exp__place">Hyderabad, India</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Associate Graphic Designer</h3>
-              <span class="exp__org">Poster Boy Ads · Project-based</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">Oct 2023 — Mar 2024</span>
-              <span class="exp__place">Hyderabad, India</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Graphic Designer</h3>
-              <span class="exp__org">CUR8</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">Oct 2022 — Feb 2023</span>
-              <span class="exp__place">India</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="tl-item" data-reveal>
-          <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-line" aria-hidden="true"></span>
-          <div class="tl-row">
-            <div class="exp__main">
-              <h3 class="exp__role">Marketing Consultant</h3>
-              <span class="exp__org">Freelance</span>
-            </div>
-            <div class="exp__meta">
-              <span class="exp__date">May 2020 — May 2024</span>
-              <span class="exp__place">India</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
+      <ol class="xp">
+        <li class="xp__row" data-reveal><h3 class="xp__role">Vice Head of Marketing</h3><span class="xp__org">JET ESCP · Junior Enterprise</span><span class="xp__date">Aug 2025 — Jul 2026</span><span class="xp__place">Madrid &amp; Paris</span></li>
+        <li class="xp__row" data-reveal><h3 class="xp__role">Marketing Intern</h3><span class="xp__org">Pococare · B2B Health-Tech</span><span class="xp__date">Jun 2025 — Aug 2025</span><span class="xp__place">Bengaluru, India</span></li>
+        <li class="xp__row" data-reveal><h3 class="xp__role">Lead Graphic Designer &amp; Project Manager</h3><span class="xp__org">Poster Boy Ads</span><span class="xp__date">Apr 2024 — Sep 2024</span><span class="xp__place">Hyderabad, India</span></li>
+        <li class="xp__row" data-reveal><h3 class="xp__role">Associate Graphic Designer</h3><span class="xp__org">Poster Boy Ads · Project-based</span><span class="xp__date">Oct 2023 — Mar 2024</span><span class="xp__place">Hyderabad, India</span></li>
+        <li class="xp__row" data-reveal><h3 class="xp__role">Graphic Designer</h3><span class="xp__org">CUR8</span><span class="xp__date">Oct 2022 — Feb 2023</span><span class="xp__place">India</span></li>
+        <li class="xp__row" data-reveal><h3 class="xp__role">Marketing Consultant</h3><span class="xp__org">Freelance</span><span class="xp__date">May 2020 — May 2024</span><span class="xp__place">India</span></li>
+      </ol>
     </section>
 
-    <!-- ABOUT — text set into the photo's empty floor (css/about-spread.css) -->
-    <section class="sp" id="about" aria-labelledby="aboutTitle">
-      <div class="sp__stage">
-        <img class="sp__img"
-             src="assets/about/topview-2400.jpg"
-             srcset="assets/about/topview-1200.jpg 1200w, assets/about/topview-2400.jpg 2400w"
-             sizes="100vw"
-             alt="Vishnu Nakkella seen from directly above, seated at a black desk editing video on a dual-screen laptop"
-             width="2400" height="1350" loading="lazy" decoding="async" />
+    <!-- ABOUT — portrait left (slow parallax inside its frame), story right (css/about.css) -->
+    <section class="ab" id="about" aria-labelledby="aboutTitle">
+      <div class="ab__grid">
+        <figure class="ab__photo" data-reveal>
+          <div class="ab__frame">
+            <img class="ab__img"
+                 src="assets/about/portrait-1334.jpg"
+                 srcset="assets/about/portrait-800.jpg 800w, assets/about/portrait-1334.jpg 1334w"
+                 sizes="(max-width: 1000px) 100vw, 45vw"
+                 alt="Vishnu Nakkella smiling in sunglasses, a black overcoat over a grey check suit, leaning on a stone bridge with a tall iron tower behind him"
+                 width="1334" height="2000" loading="lazy" decoding="async" data-hide-on-error />
+          </div>
+          <span class="ab__tag" aria-hidden="true">Vishnu Vardhan Naidu Nakkella</span>
+        </figure>
 
-        <div class="sp__zones">
-          <div class="sp__zone sp__zone--head">
-            <h2 class="sp__head" id="aboutTitle">About<br/>Me.</h2>
+        <div class="ab__text">
+          <div class="ab__head"><span class="head__no">05</span><h2 class="ab__title" id="aboutTitle"><span class="split">About</span> <span class="split">me.</span></h2></div>
+          <p class="ab__quote" data-reveal>My edge is the overlap: I think like a marketer and execute like a designer. I build the brand and I make the work. Most people only do one.</p>
+          <p class="ab__body" data-reveal>I'm Vishnu, a graphic designer turned creative &amp; marketing consultant. For five years I've helped brands look sharper and sell harder, from full identities to campaigns.</p>
+          <div class="ab__close" data-reveal>
+            <p>If you want a brand that refuses to blend in, that's exactly what I build.</p>
+            <a class="btn btn--ink" href="#contact" data-magnetic>
+              <span class="btn__t" data-text="Work with me">Work with me</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
 
-          <div class="sp__zone sp__zone--quote">
-            <p class="sp__quote">My edge is the overlap: I think like a marketer and execute like a designer. I build the brand and I make the work — most people only do one.</p>
-          </div>
-
-          <div class="sp__zone sp__zone--body sp__zone--end sp__body">
-            <p>I'm Vishnu — a graphic designer turned creative &amp; marketing consultant. For five years I've helped brands look sharper and sell harder, from full identities to campaigns.</p>
-          </div>
-
-          <div class="sp__zone sp__zone--close sp__zone--end">
-            <p class="sp__close">If you want a brand that refuses to blend in, that's exactly what I build.</p>
-            <a class="sp__cta" href="#contact" data-magnetic>Work with me <span aria-hidden="true">&rarr;</span></a>
+          <div class="ab__edu" data-reveal>
+            <h3 class="ab__label">Education</h3>
+            <ul>
+              <li><span class="ab__school">ESCP Business School</span><span class="ab__year">2024–2026</span><span class="ab__detail">Master in Management (MIM)</span></li>
+              <li><span class="ab__school">Lovely Professional University</span><span class="ab__year">2020–2024</span><span class="ab__detail">B.E. Robotics &amp; Automation</span></li>
+              <li><span class="ab__school">RWTH Aachen University</span><span class="ab__year">2023</span><span class="ab__detail">Summer School — Mechatronics &amp; Robotics</span></li>
+            </ul>
           </div>
         </div>
-      </div>
-
-      <div class="sp__edu">
-        <h3 class="sp__label">Education</h3>
-        <ul>
-          <li><span class="sp__edu-school">ESCP Business School</span><span class="sp__edu-year">2024–2026</span><span class="sp__edu-detail">Master in Management (MIM)</span></li>
-          <li><span class="sp__edu-school">Lovely Professional University</span><span class="sp__edu-year">2020–2024</span><span class="sp__edu-detail">B.E. Robotics &amp; Automation</span></li>
-          <li><span class="sp__edu-school">RWTH Aachen University</span><span class="sp__edu-year">2023</span><span class="sp__edu-detail">Summer School — Mechatronics &amp; Robotics</span></li>
-        </ul>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="contact__inner">
-        <p class="contact__eyebrow" data-reveal>Got a brand worth fighting for?</p>
-        <h2 class="contact__title" data-reveal>
-          LET'S MAKE IT <span class="accent">LOUD.</span>
-        </h2>
+      <p class="contact__eyebrow" data-reveal>Got a brand worth fighting for?</p>
+      <h2 class="contact__title fit" data-fit="each" aria-label="Let's make it loud.">
+        <span class="fl" aria-hidden="true"><span class="split">LET'S MAKE IT</span></span>
+        <span class="fl fl--acc" aria-hidden="true"><span class="split">LOUD.</span></span>
+      </h2>
 
-        <div class="contact__grid">
-          <!-- FORM — delivered to wheeeshnu.gfx@gmail.com by FormSubmit (no account).
-               The very first submission sends a one-time activation email to that
-               inbox; messages are delivered once the link in it is clicked. -->
-          <form class="form" action="https://formsubmit.co/wheeeshnu.gfx@gmail.com" method="POST" data-reveal>
-            <input type="hidden" name="_subject" value="New enquiry from vishnunakkella.me" />
-            <input type="hidden" name="_template" value="table" />
-            <div class="field">
-              <input type="text" name="name" id="name" required placeholder=" " />
-              <label for="name">Your name</label>
-            </div>
-            <div class="field">
-              <input type="email" name="email" id="email" required placeholder=" " />
-              <label for="email">Email</label>
-            </div>
-            <div class="field">
-              <textarea name="message" id="message" rows="4" required placeholder=" "></textarea>
-              <label for="message">Tell me about the project</label>
-            </div>
-            <!-- spam trap: invisible to people, filled in by bots; FormSubmit drops
-                 any submission where _honey has a value -->
-            <div class="hp" aria-hidden="true">
-              <label for="_honey">Leave this empty</label>
-              <input type="text" name="_honey" id="_honey" tabindex="-1" autocomplete="off" />
-            </div>
-            <button type="submit" class="btn btn--block" data-magnetic>
-              <span>Send it</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <p class="form__note">Prefer email? <a href="mailto:wheeeshnu.gfx@gmail.com">wheeeshnu.gfx@gmail.com</a></p>
-          </form>
-
-          <!-- LINKS -->
-          <div class="contact__links" data-reveal>
-            <a href="mailto:wheeeshnu.gfx@gmail.com" class="contact__row" data-magnetic>
-              <span class="contact__row-k">Email</span>
-              <span class="contact__row-v">wheeeshnu.gfx@gmail.com</span>
-            </a>
-            <a href="https://www.linkedin.com/in/vishnu-vardhan-naidu-nakkella" target="_blank" rel="noopener" class="contact__row" data-magnetic>
-              <span class="contact__row-k">LinkedIn</span>
-              <span class="contact__row-v">in/vishnu-vardhan-naidu-nakkella</span>
-            </a>
+      <div class="contact__grid">
+        <!-- FORM — delivered to wheeeshnu.gfx@gmail.com by FormSubmit (no account).
+             The very first submission sends a one-time activation email to that
+             inbox; messages are delivered once the link in it is clicked. -->
+        <form class="form" action="https://formsubmit.co/wheeeshnu.gfx@gmail.com" method="POST" data-reveal>
+          <input type="hidden" name="_subject" value="New enquiry from vishnunakkella.me" />
+          <input type="hidden" name="_template" value="table" />
+          <div class="field">
+            <input type="text" name="name" id="name" required placeholder=" " autocomplete="name" />
+            <label for="name">Your name</label>
           </div>
+          <div class="field">
+            <input type="email" name="email" id="email" required placeholder=" " autocomplete="email" />
+            <label for="email">Email</label>
+          </div>
+          <div class="field">
+            <textarea name="message" id="message" rows="4" required placeholder=" "></textarea>
+            <label for="message">Tell me about the project</label>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="_honey">Leave this empty</label>
+            <input type="text" name="_honey" id="_honey" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn--block" data-magnetic>
+            <span class="btn__t" data-text="Send it">Send it</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <div class="contact__links" data-reveal>
+          <a href="mailto:wheeeshnu.gfx@gmail.com" class="contact__row">
+            <span class="contact__k">Email</span>
+            <span class="contact__v">wheeeshnu.gfx@gmail.com</span>
+            <span class="contact__arr" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/vishnu-vardhan-naidu-nakkella" target="_blank" rel="noopener" class="contact__row">
+            <span class="contact__k">LinkedIn</span>
+            <span class="contact__v">in/vishnu-vardhan-naidu-nakkella</span>
+            <span class="contact__arr" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -467,20 +315,20 @@
   </div>
 
   <footer class="footer">
-    <span class="footer__name">Vishnu Vardhan Naidu Nakkella</span>
-    <span class="footer__copy">© <span id="year"></span> — Built to be noticed.</span>
-    <a href="#top" class="footer__top" data-magnetic>Back to top ↑</a>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Built to be noticed.</span>
+      <a href="mailto:wheeeshnu.gfx@gmail.com">wheeeshnu.gfx@gmail.com</a>
+      <a href="#top" class="footer__top" data-magnetic>Back to top ↑</a>
+    </div>
+    <p class="footer__mark fit" data-fit="each" aria-hidden="true"><span class="fl"><span>VISHNU NAKKELLA</span></span></p>
   </footer>
 
-  <!-- Animation libs (CDN) — site works without them, just less fancy.
-       integrity= pins each file to its exact published contents: if a CDN is
-       ever compromised and the file changes, the browser refuses to run it. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha512-0QtkFezYmkDNj7o9F9K53WGPBBqZg0XMsBIfMZvnkPvHuxQIrbBGRGN1UGBAdlyT62Z4Pw1AM5bn3s1FeoBYHg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script src="js/works-wall.js" defer></script>
-  <!-- easter eggs (purely visual — safe to delete this line + js/fun.js) -->
   <script src="js/fun.js" defer></script>
+  <script src="js/theme-poster.js" defer></script>
 </body>
 </html>

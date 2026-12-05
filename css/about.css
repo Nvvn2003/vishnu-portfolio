@@ -1,0 +1,54 @@
+/* =========================================================
+   ABOUT — cream spread: portrait left, story right.
+   The section re-maps the page colours (ink/dim/line) so the
+   shared .head styles read dark-on-cream here.
+   ========================================================= */
+.ab {
+  --ink: #12100d; --dim: #5d584f; --line: rgba(18, 16, 13, 0.18);
+  background: #ece7dc; color: var(--ink);
+  padding: clamp(2.5rem, 5vh, 4rem) var(--pad);
+  min-height: 100svh; display: grid; align-items: center;
+}
+.ab ::selection { background: var(--ink); color: #ece7dc; }
+.ab__head { display: grid; gap: 0.9rem; }
+.ab__title { font: 900 clamp(3.2rem, min(6.4vw, 10vh), 7rem)/0.84 var(--fd); text-transform: uppercase; letter-spacing: 0.005em; }
+
+.ab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; align-items: center; }
+
+/* portrait: cropped 4:5, image slightly taller than its frame so it can drift */
+.ab__photo { grid-column: 1 / 7; position: relative; margin: 0; }
+.ab__frame { position: relative; aspect-ratio: 4 / 5; height: min(calc(100svh - 2 * clamp(2.5rem, 5vh, 4rem)), 58rem); width: auto; max-width: 100%; overflow: hidden; border-radius: 4px; background: #d9d3c6; }
+.ab__img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: 50% 30%; will-change: transform; }
+.ab__tag {
+  position: absolute; left: -0.6rem; bottom: 1.6rem; transform: rotate(-3deg);
+  background: var(--acc); color: #12100d; padding: 0.55rem 0.9rem 0.5rem;
+  font: 900 clamp(1.1rem, 1.8vw, 1.6rem)/1 var(--fd); text-transform: uppercase; letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px rgba(18, 16, 13, 0.25);
+}
+
+.ab__text { grid-column: 7 / 13; display: grid; gap: clamp(0.8rem, 1.7vh, 1.5rem); }
+.ab__quote { font: 800 clamp(1.7rem, min(2.5vw, 4vh), 2.8rem)/1 var(--fd); text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; }
+.ab__body { font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.2rem); line-height: 1.6; max-width: 34rem; }
+.ab__close { display: grid; gap: 0.9rem; justify-items: start; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.ab__close p { font-weight: 600; font-size: 1.1rem; line-height: 1.45; max-width: 30rem; }
+
+.btn--ink { background: var(--ink); color: #ece7dc; }
+.btn--ink:hover { background: var(--acc); color: var(--ink); box-shadow: none; }
+.btn--ink:focus-visible { outline-color: var(--ink); }
+
+.ab__label { margin-bottom: 0.4rem; font-family: var(--fb); font-stretch: 125%; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.ab__edu ul { border-top: 1px solid var(--line); }
+.ab__edu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.ab__school { font-weight: 600; }
+.ab__year { font-variant-numeric: tabular-nums; color: var(--dim); white-space: nowrap; }
+.ab__detail { grid-column: 1 / -1; color: var(--dim); font-size: 0.95rem; }
+
+@media (max-width: 1000px) {
+  .ab__photo, .ab__text { grid-column: 1 / -1; }
+  .ab__photo { margin-bottom: 2.5rem; }
+  .ab { min-height: 0; }
+  .ab__frame { height: auto; width: 100%; max-height: 80svh; }
+}
+@media (max-width: 600px) {
+  .ab__tag { left: 0.6rem; }
+}

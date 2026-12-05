@@ -1,0 +1,141 @@
+/* =========================================================
+   VERSION A: POSTER
+   Yellow poster cover: your name huge, you standing in front.
+   The rest of the page keeps the poster rhythm: yellow / black
+   blocks, black ink on yellow, highlighter "stickers" on titles.
+   ========================================================= */
+
+/* ---------- hero ---------- */
+.hero.pst { display: block; height: 100svh; min-height: 620px; padding: 0; overflow: hidden; background: var(--acc); color: var(--on); isolation: isolate; }
+.pst__meta { position: absolute; z-index: 1; top: calc(var(--navh) + 0.2rem); left: var(--pad); right: var(--pad);
+  display: flex; justify-content: space-between; gap: 1rem; border-top: 1.5px solid var(--on); padding-top: 0.7rem;
+  font: 600 0.75rem/1.3 var(--fb); font-stretch: 125%; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* the name sits BEHIND you (z-index 1 < 2) */
+.pst__name { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); top: calc(var(--navh) + 3.4rem);
+  font: 900 100px/0.8 var(--fd); text-align: center; letter-spacing: -0.005em; will-change: transform; }
+.pst__l { display: block; white-space: nowrap; }
+.pst__l > span { display: inline-block; }
+.pst__l + .pst__l { margin-top: 0.02em; }
+
+/* you: always the top layer of the cover */
+.pst__me { position: absolute; z-index: 2; left: 50%; bottom: 0; width: min(118vw, 140svh); transform: translateX(-50%); pointer-events: none; }
+.pst__me img { display: block; width: 100%; height: auto; max-width: none; }
+.pst__body { position: relative; display: block; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+
+/* tagline + button sit in the clear corners, below the arms; behind you if they ever meet */
+.pst__foot { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(1.25rem, 3.5vh, 2.25rem);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; pointer-events: none; }
+.pst__foot > * { pointer-events: auto; }
+.pst__line { font: 900 clamp(1.5rem, 2.5vw, 2.6rem)/0.9 var(--fd); text-transform: uppercase; max-width: 26%; }
+.pst__btn { position: relative; background: var(--on); color: var(--acc); }
+.pst__btn:hover { box-shadow: 0 0 0 6px rgba(11, 11, 13, 0.15); }
+
+/* entrance: name rises, you step up */
+html.has-js.motion .pst__l > span { transform: translateY(40%); opacity: 0; transition: transform 1.2s var(--ease), opacity .8s; }
+html.has-js.motion .pst__l + .pst__l > span { transition-delay: .12s; }
+html.has-js.motion .pst__me { transform: translate(-50%, 18%); opacity: 0; transition: transform 1.4s var(--ease) .2s, opacity .9s .2s; }
+html.is-loaded .pst__l > span { transform: none !important; opacity: 1 !important; }
+html.is-loaded .pst__me { transform: translate(-50%, 0) !important; opacity: 1 !important; }
+
+/* ---------- nav: dark ink and no bar while it sits on the yellow cover ---------- */
+.t-poster .nav.on-cover { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--on); }
+.t-poster .nav.on-cover .nav__dot { color: var(--on); }
+.t-poster .nav.on-cover .nav__cta { border-color: var(--on); }
+.t-poster .nav.on-cover .nav__cta:hover { background: var(--on); color: var(--acc); border-color: var(--on); }
+.t-poster .nav.on-cover .nav__toggle { color: var(--on); }
+/* once you're scrolling the cover, give the nav its own yellow strip so it never sits over a half-cover */
+.t-poster .nav.on-cover.is-solid { background: rgba(255, 212, 0, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ---------- titles: the accent word becomes a tilted yellow sticker ---------- */
+.t-poster .head__title .acc { display: inline-block; background: var(--acc); color: var(--on); padding: 0.06em 0.12em 0; margin-left: 0.05em; transform: rotate(-2deg); overflow: hidden; }
+.t-poster .head__title .acc .ch { color: var(--on); }
+
+/* ---------- stats: a yellow strip with black numbers ---------- */
+.t-poster .stats { background: var(--acc); color: var(--on); padding-block: clamp(3.5rem, 7vw, 6rem); }
+/* four equal columns, everything centred in its column, a rule only BETWEEN columns,
+   and one number size small enough that the widest ("10,000+") still fits */
+.t-poster .stat { border-left: 2px solid var(--on); align-items: center; text-align: center; padding-inline: clamp(0.75rem, 1.6vw, 2rem); }
+.t-poster .stat:first-child { border-left: 0; }
+.t-poster .stat__num { font-size: clamp(3rem, 5.6vw, 6.8rem); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .t-poster .stat:nth-child(odd) { border-left: 0; }
+  .t-poster .stat__num { font-size: clamp(2.6rem, 11vw, 6rem); }
+}
+.t-poster .stat__num .sfx { color: var(--on); }
+.t-poster .stat__label { color: var(--on); opacity: 0.75; }
+
+/* ---------- bands: black band leads on this version ---------- */
+.t-poster .band--y { background: var(--on); color: var(--acc); }
+.t-poster .band--o { background: var(--acc); -webkit-text-stroke-color: var(--on); }
+.t-poster .band--o .band__track b { color: var(--on); }
+
+/* ---------- services: a full yellow section, rows fill black ---------- */
+.t-poster .services { background: var(--acc); color: var(--on); --line: rgba(11, 11, 13, 0.22); --dim: rgba(11, 11, 13, 0.7); }
+.t-poster .services .head__title .acc { background: var(--on); color: var(--acc); }
+.t-poster .services .head__title .acc .ch { color: var(--acc); }
+.t-poster .svc__row::before { background: var(--on); }
+@media (hover: hover) {
+  .t-poster .svc__row:hover, .t-poster .svc__row:hover .svc__no, .t-poster .svc__row:hover .svc__desc { color: var(--acc); }
+}
+
+/* ---------- process: poster numbers ---------- */
+.t-poster .step__no { color: var(--acc); -webkit-text-stroke: 0; opacity: 0.16; }
+.t-poster .step:last-child .step__no { color: var(--on); opacity: 0.14; }
+
+/* ---------- contact: yellow, black type, black button ---------- */
+.t-poster .contact { background: var(--acc); color: var(--on); --line: rgba(11, 11, 13, 0.25); --dim: rgba(11, 11, 13, 0.7); --ink: var(--on); }
+.t-poster .contact__eyebrow { color: var(--on); }
+.t-poster .contact .fl--acc { color: transparent; -webkit-text-stroke: clamp(2px, 0.3vw, 4px) var(--on); }
+.t-poster .contact .field input, .t-poster .contact .field textarea { color: var(--on); border-bottom-color: rgba(11, 11, 13, 0.35); }
+.t-poster .contact .field input:focus, .t-poster .contact .field textarea:focus { border-bottom-color: var(--on); }
+.t-poster .contact .field input:focus + label, .t-poster .contact .field input:not(:placeholder-shown) + label,
+.t-poster .contact .field textarea:focus + label, .t-poster .contact .field textarea:not(:placeholder-shown) + label { color: var(--on); }
+.t-poster .contact .btn { background: var(--on); color: var(--acc); }
+.t-poster .contact .btn:hover { box-shadow: 0 0 0 6px rgba(11, 11, 13, 0.15); }
+.t-poster .contact__row:hover .contact__v, .t-poster .contact__row:hover .contact__arr { color: var(--on); text-decoration: underline; text-underline-offset: 4px; }
+.t-poster .contact ::selection { background: var(--on); color: var(--acc); }
+
+/* ---------- footer: black, so it doesn't merge with the yellow contact ---------- */
+.t-poster .footer { background: var(--on); color: var(--acc); }
+.t-poster .footer__row { border-bottom-color: rgba(255, 212, 0, 0.3); color: var(--ink); }
+
+/* ---------- small screens: name on top, line under it, you below. Nothing over your face. ---------- */
+@media (max-width: 800px) {
+  .pst__meta span:nth-child(2), .pst__meta span:nth-child(3) { display: none; }
+  .pst__name { top: calc(var(--navh) + 2.2rem); }
+  .pst__me { width: 200vw; }
+  .pst__foot { position: absolute; bottom: auto; top: var(--pst-line-top, 50%); display: block; text-align: center; }
+  .pst__line { max-width: none; font-size: clamp(1.3rem, 6vw, 1.9rem); }
+  .pst__line br { display: none; }
+  .pst__btn { display: none; }
+}
+
+/* ---------- Selected Work: the wall on its own, edge to edge, moving right → left ---------- */
+.t-poster .ww { margin-inline: calc(-1 * var(--pad)); }
+.t-poster .ww__track { animation-name: ww-rtl; }
+@keyframes ww-rtl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.t-poster .ww__stage::after { background: linear-gradient(90deg, var(--bg), transparent 4%, transparent 96%, var(--bg)); }
+
+/* ---------- Selected Work: PASTED. Every design is a paper print that flies in and sticks to the wall ---------- */
+.t-poster .ww__stage { background: radial-gradient(circle at 30% 20%, #232220, #141312 70%); }
+.t-poster .ww__tile { overflow: visible; background: #efeadf; padding: 0.45cqw; border-radius: 1px;
+  transform: rotate(var(--rot, -1deg)) scale(0.92); box-shadow: 0 0.7cqw 1.4cqw rgba(0, 0, 0, 0.55); transition: transform .5s var(--ease); }
+.t-poster .ww__tile img { filter: none; }
+.t-poster .ww__tile.is-wait { opacity: 0; }
+.t-poster .ww__tile.is-stuck:hover { transform: rotate(0deg) scale(0.98); z-index: 3; }
+.t-poster .ww__tile:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
+
+/* tape: one frosted strip across the top of each print, pressed on once it has landed */
+.t-poster .ww__tile::before { content: ""; position: absolute; inset: auto; z-index: 2; left: 50%; top: 0; width: clamp(3cqw, 36%, 6.4cqw); height: 1.35cqw;
+  transform: translate(calc(-50% + var(--tx, 0%)), -45%) rotate(var(--tr, -1.5deg)); border-radius: 0;
+  background: linear-gradient(180deg, rgba(250, 248, 242, 0.72), rgba(232, 227, 214, 0.6)),
+              repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.1); backdrop-filter: blur(1.5px) saturate(1.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+  /* finely serrated ends, like real tape torn off a roll */
+  clip-path: polygon(0 0, 100% 0, 98.6% 16%, 100% 33%, 98.6% 50%, 100% 67%, 98.6% 84%, 100% 100%, 0 100%, 1.4% 84%, 0 67%, 1.4% 50%, 0 33%, 1.4% 16%);
+  pointer-events: none; opacity: 0; scale: 1.25; transition: opacity .2s, scale .35s cubic-bezier(.3, 1.4, .5, 1); }
+.t-poster .ww__tile::after { box-shadow: none; }
+.t-poster .ww__tile.is-stuck::before { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .t-poster .ww__tile::before { transition: none; } }
