@@ -90,43 +90,96 @@
   if ("IntersectionObserver" in window) new IntersectionObserver((es) => { heroSeen = es[0].isIntersecting; }).observe(hero);
   const fig = hero.querySelector(".pst__fig[data-ring]");
   if (fig) {
-    const G = JSON.parse(fig.dataset.ring), NS = "http://www.w3.org/2000/svg";
-    const front = hero.querySelector(".pst__ring--front .pst__glyphs"), back = hero.querySelector(".pst__ring--back .pst__glyphs");
+    const G = JSON.parse(fig.dataset.ring);
+    const cvF = hero.querySelector(".pst__txt--front"), cvB = hero.querySelector(".pst__txt--back");
+    const cF = cvF.getContext("2d"), cB = cvB.getContext("2d");
     const TEXT = "I’M IN THE BUSINESS OF MAKING BRANDS IMPOSSIBLE TO IGNORE • BRAND STRATEGY • VISUAL IDENTITY • ART DIRECTION • CAMPAIGNS • SOCIAL & CONTENT DESIGN • CREATIVE DIRECTION • 5+ YEARS • 300+ PROJECTS • 5,000+ CREATIVE ASSETS • ";
     const a = (G.tilt * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
-    const P = 2 * Math.PI * G.R, base = G.font * 0.35;
-    let glyphs = [], s0 = 0;
+    const P = 2 * Math.PI * G.R;
+    const MX = 120, MY = 90;                                              // must match .pst__txt in theme-poster.css
+    let base = G.font * 0.35;
+    // the ribbon's width direction on screen: same maths as across() in tools/build-versions.js (keep in step)
+    const across = (t) => {
+      const sn = Math.sin(t), cs = Math.cos(t), s = sn >= 0 ? 1 : -1;
+      const tx = -G.R * sn, ty = G.ry * cs, Tx = tx * ca - ty * sa, Ty = tx * sa + ty * ca, tl = Math.hypot(Tx, Ty);
+      const w = 0;                                                       // keep in step with build-versions.js
+      const vx = (1 - w) * s * sa + w * (-Ty / tl), vy = (1 - w) * s * -ca + w * (Tx / tl), vl = Math.hypot(vx, vy);
+      const mag = Math.max(Math.abs(Math.tanh(sn / G.tw) / Math.tanh(1 / G.tw)), G.cmin) * (1 + G.k * sn);
+      return [(vx / vl) * mag, (vy / vl) * mag];
+    };
+    // "text length" along the loop: round the sides each letter keeps at least vmin of its width instead of being squeezed thin
+    const N = 4096, TH = new Float64Array(N + 1), U = new Float64Array(N + 1);
+    for (let i = 1; i <= N; i++) {
+      const th = (2 * Math.PI * i) / N, t = Math.PI - th, ts = Math.hypot(Math.sin(t), (G.ry / G.R) * Math.cos(t));
+      TH[i] = th; U[i] = U[i - 1] + (G.R * (2 * Math.PI / N) * ts) / Math.max(ts, G.vmin);
+    }
+    const PU = U[N];
+    const at = (u) => { u = ((u % PU) + PU) % PU; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (U[m] <= u) lo = m; else hi = m; } return Math.PI - (TH[lo] + ((u - U[lo]) / (U[hi] - U[lo])) * (TH[hi] - TH[lo])); };
+    const STITCHES = Math.round(PU / 34), STEP = PU / STITCHES;            // evenly spaced marks along the strip
+    let glyphs = [], s0 = 0, scale = 1, font = "", colour = "";
+    const size = () => {                                               // canvas pixels = its size on screen × screen sharpness
+      const w = cvF.clientWidth || 1840, dpr = Math.min(devicePixelRatio || 1, 2);   // the canvas reaches past the photo (MX, MY) so letters can follow the ribbon round its ends
+      const W = Math.round(w * dpr), H = Math.round((w * dpr * (882 + 2 * MY)) / (1600 + 2 * MX));
+      for (const c of [cvF, cvB]) if (c.width !== W) { c.width = W; c.height = H; }
+      scale = W / (1600 + 2 * MX);
+    };
     const build = () => {
-      front.textContent = ""; back.textContent = "";
-      const probe = document.createElementNS(NS, "text"); probe.setAttribute("class", "pst__glyph"); front.appendChild(probe);
+      const cs = getComputedStyle(cvF);
+      font = "900 " + G.font + "px " + getComputedStyle(document.documentElement).getPropertyValue("--fd").trim();
+      colour = cs.color;
+      cF.font = font;
       const width = {};
-      for (const ch of new Set(TEXT)) { probe.textContent = ch === " " ? " " : ch; width[ch] = probe.getComputedTextLength(); }
-      probe.remove();
-      const L = [...TEXT].reduce((s, ch) => s + width[ch] + G.ls, 0);
-      const n = Math.max(1, Math.round(P / L)), extra = (P - n * L) / (n * TEXT.length); // the sentence fits the loop exactly
+      for (const ch of new Set(TEXT)) width[ch] = cF.measureText(ch).width;
+      let L = [...TEXT].reduce((s, ch) => s + width[ch] + G.ls, 0);
+      const fit = Math.min(1, (PU * 0.97) / L);                          // the whole sentence always fits once round, at normal spacing
+      if (fit < 1) {
+        const size = G.font * fit;
+        font = "900 " + size.toFixed(1) + "px " + getComputedStyle(document.documentElement).getPropertyValue("--fd").trim();
+        cF.font = font;
+        for (const ch in width) width[ch] = cF.measureText(ch).width;
+        L = [...TEXT].reduce((s, ch) => s + width[ch] + G.ls, 0);
+      }
+      base = parseFloat(font.slice(4)) * 0.35;
+      const n = Math.max(1, Math.round(PU / L)), extra = (PU - n * L) / (n * TEXT.length); // the sentence fits the loop exactly
       glyphs = []; let s = 0;
       for (let k = 0; k < n; k++) for (const ch of TEXT) {
         const adv = width[ch] + G.ls + extra;
-        if (ch !== " ") { const el = document.createElementNS(NS, "text"); el.setAttribute("class", "pst__glyph"); el.textContent = ch; glyphs.push({ el, s: s + adv / 2, w: width[ch], side: "" }); }
+        if (ch !== " ") glyphs.push({ ch, s: s + adv / 2, w: width[ch] });
         s += adv;
       }
-      place();
+      size(); place();
     };
     const place = () => {
+      for (const c of [cF, cB]) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.font = font; c.fillStyle = colour; }
       for (const g of glyphs) {
-        const sc = (((s0 + g.s) % P) + P) % P, t = Math.PI - sc / G.R;       // start at the left side, run along the front
+        const t = at(s0 + g.s);                                               // start at the left side, run along the front
         const sn = Math.sin(t), cs = Math.cos(t), p = 1 + G.k * sn;
-        const c = Math.tanh(sn / G.tw) / Math.tanh(1 / G.tw);
+        const ts = Math.hypot(sn, (G.ry / G.R) * cs), wide = Math.max(ts, G.vmin) / ts;
         const x0 = G.R * cs, y0 = G.ry * sn;
         const cx = G.cx + x0 * ca - y0 * sa, cy = G.cy + x0 * sa + y0 * ca;   // where on the ribbon
-        let Xx = sn, Xy = -(G.ry / G.R) * cs; [Xx, Xy] = [(Xx * ca - Xy * sa) * p, (Xx * sa + Xy * ca) * p]; // along the ribbon (squeezed at the sides)
-        const Dx = -sa * c * p, Dy = ca * c * p;                              // across the ribbon (flips at the twist)
+        let Xx = sn, Xy = -(G.ry / G.R) * cs; [Xx, Xy] = [(Xx * ca - Xy * sa) * p * wide, (Xx * sa + Xy * ca) * p * wide]; // along the ribbon
+        const [Vx, Vy] = across(t), Dx = -Vx, Dy = -Vy;                       // across the ribbon (letters' "down")
         const ox = cx - Xx * (g.w / 2) + Dx * base, oy = cy - Xy * (g.w / 2) + Dy * base;
-        g.el.setAttribute("transform", `matrix(${Xx.toFixed(4)} ${Xy.toFixed(4)} ${Dx.toFixed(4)} ${Dy.toFixed(4)} ${ox.toFixed(1)} ${oy.toFixed(1)})`);
-        const side = sn >= 0 ? "f" : "b";
-        if (side !== g.side) { (side === "f" ? front : back).appendChild(g.el); g.side = side; }
+        const ctx = sn >= 0 ? cF : cB;
+        ctx.setTransform(Xx * scale, Xy * scale, Dx * scale, Dy * scale, (ox + MX) * scale, (oy + MY) * scale);
+        ctx.fillText(g.ch, 0, 0);
       }
+      // stitches along both edges travel with the words, so the whole strip is seen to run round you
+      for (let k = 0; k < STITCHES; k++) {
+        const t = at(s0 + k * STEP);
+        const sn = Math.sin(t), cs = Math.cos(t), p = 1 + G.k * sn;
+        const x0 = G.R * cs, y0 = G.ry * sn;
+        const cx = G.cx + x0 * ca - y0 * sa, cy = G.cy + x0 * sa + y0 * ca;
+        let Xx = sn, Xy = -(G.ry / G.R) * cs; [Xx, Xy] = [(Xx * ca - Xy * sa) * p, (Xx * sa + Xy * ca) * p];
+        const [Vx, Vy] = across(t), Dx = -Vx, Dy = -Vy;
+        const ctx = sn >= 0 ? cF : cB;
+        ctx.globalAlpha = 0.55;
+        ctx.setTransform(Xx * scale, Xy * scale, Dx * scale, Dy * scale, (cx + MX) * scale, (cy + MY) * scale);
+        ctx.fillRect(-7, -G.h * 0.8 - 1.5, 14, 3); ctx.fillRect(-7, G.h * 0.8 - 1.5, 14, 3);
+      }
+      cF.globalAlpha = cB.globalAlpha = 1;
     };
+    addEventListener("resize", () => { size(); place(); });
     build();
     if (document.fonts) document.fonts.ready.then(build);
     if (!reduce) {

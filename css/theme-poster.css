@@ -26,7 +26,8 @@
 /* you, in layers (same photo each time, each layer shows only its own part):
    body without arms → back of the ring → left arm, right arm → head → front of the ring */
 .pst__fig { position: relative; transform-origin: 50% 100%; will-change: transform; }
-.pst__base, .pst__arm { filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+/* one soft shadow of your whole outline, painted once (separate cut shadows on each layer showed as boxes) */
+.pst__me .pst__shadow { position: absolute; inset: 0; filter: brightness(0) blur(24px); opacity: 0.3; transform: translateY(28px); }
 .pst__arm, .pst__ring { will-change: transform; }      /* each moving piece on its own layer, so one moving never repaints the others */
 .pst__base { clip-path: polygon(38.5% 0, 61.5% 0, 61.5% 72%, 100% 72%, 100% 100%, 0 100%, 0 72%, 38.5% 72%); }
 .pst__me .pst__arm, .pst__me .pst__head { position: absolute; inset: 0; }
@@ -37,11 +38,13 @@
 /* the ring of words: a tilted loop round you. The back half is thinner and a touch faded
    (further away); the front half is thicker, with a shadow falling on you (closer). */
 .pst__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pst__band { fill: var(--on); }                                   /* the ribbon's face */
-.pst__ring--back .pst__band { fill: #34312a; }                    /* its other face, seen at the back: a shade lighter, further away */
+.pst__ring--front .pst__band { fill: url(#pstSheenF); }   .pst__ring--front .pst__sheen-mid { stop-color: var(--on); }   /* the ribbon's face, with a sheen at the twists */
+.pst__ring--back .pst__band { fill: url(#pstSheenB); }    .pst__ring--back .pst__sheen-mid { stop-color: #34312a; }      /* its other face at the back: a shade lighter, further away */
 .pst__edge { fill: none; stroke: var(--acc); stroke-width: 6; }    /* thin yellow edges */
 .pst__glyph { fill: var(--acc); font: 900 56px var(--fd); }
-.pst__ring--back .pst__glyph { opacity: 0.75; }
+.pst__txt { position: absolute; left: -7.5%; top: -10.2041%; width: 115%; height: 120.4082%;   /* 120 / 90 photo px past each edge (MX / MY in theme-poster.js) */
+   pointer-events: none; will-change: transform; color: var(--acc); }   /* the ribbon's words, drawn on a canvas (cheap to redraw) */
+.pst__txt--back { opacity: 0.75; }
 .pst__ring--shade { filter: blur(14px); opacity: 0.3; }    /* the halo's shadow: a still, blurred copy of the band, painted once */
 .pst__ring--shade .pst__band { fill: #000; }
 
