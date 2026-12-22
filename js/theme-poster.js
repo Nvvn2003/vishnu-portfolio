@@ -75,15 +75,13 @@
       a.finished.then(() => { el._fly = false; if (el._stuck) el.classList.add("is-stuck"); }, () => { el._fly = false; });
     }
 
-    let wallSeen = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { wallSeen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(wallStage);
-    else wallSeen = true;
     if (!reduce) (function paste() {
       requestAnimationFrame(paste);
       if ((paste.n = (paste.n || 0) + 1) % 5) return;
       if (!tiles.some((el) => !el._stuck)) return;   // all up: no more measuring
-      if (!wallSeen || document.documentElement.classList.contains("wlb-lock")) return;
+      if (document.documentElement.classList.contains("wlb-lock")) return;
       const s = wallStage.getBoundingClientRect(); let n = 0;
+      if (s.bottom < 80 || s.top > innerHeight - 80) return;   // measured directly: a visibility observer can hand over a stale answer on a busy phone
       for (const el of tiles) {
         const b = el.getBoundingClientRect();
         if (!el._stuck) { if (b.left < s.right - s.width * 0.015 && b.right > s.left + s.width * 0.015) stick(el, Math.min(n++ * 55, 1100)); }
@@ -94,7 +92,7 @@
   // the halo: letters ride the paper ribbon one by one. They read normally at the front, get squeezed as
   // they turn the side, flip over at the twist, and come back along the back upside down (one-sided ribbon).
   let heroSeen = true;
-  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { heroSeen = es[0].isIntersecting; }).observe(hero);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { heroSeen = es[es.length - 1].isIntersecting; }).observe(hero);
   const fig = hero.querySelector(".pst__fig[data-ring]");
   if (fig) {
     const G = JSON.parse(fig.dataset.ring);

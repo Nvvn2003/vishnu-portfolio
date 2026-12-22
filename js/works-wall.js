@@ -119,6 +119,16 @@
     place(b.grid, EDGE, EDGE, w, h, b);
     b.nw = Math.min(36, b.strip.w - b.name.length * 4.55 - 3);          // the note sits at the right end of the strip, clear of the name
   });
+  /* phones: an open project is a full-screen page you scroll; each line is one row, full width */
+  const PHONE = {
+    "Leaf": [["leaf-system"], ["leaf-cover", "leaf-alacarte"], ["leaf-meals"], ["leaf-drinks", "leaf-bill", "leaf-table-card"]],
+    "Cutting Chai": [["chai-range"], ["chai-adrak"], ["chai-masala"], ["chai-elaichi"], ["chai-illustration"]],
+    "Istri Waala": [["istri-street-en"], ["istri-poster-en", "istri-poster-hi"], ["istri-street-hi"]],
+    "QUINTET": [["quintet-keyvisual"], ["quintet-payday-vertical", "quintet-water"], ["quintet-lineup"], ["quintet-wardrobe"], ["quintet-earth", "quintet-fire"], ["quintet-air", "quintet-aether"], ["quintet-discovery", "quintet-payday-square"]],
+    "Identities": [["home8aura-logo"], ["poster-boy-ads"], ["ti-mockup"], ["missamma"]],
+    "BrainBots": [["bb-robotic-arm"], ["bb-building-mockup"], ["demo-invite"]],
+    "Content": [["atom-thumbnail"], ["ozone-thumbnail"], ["nuke-mars-thumbnail"], ["fish-aqua"]],
+  };
   /* how the projects sit together, by screen shape (names from BOARDS) */
   const ROWS = {
     wide: [["Leaf", "QUINTET", "Cutting Chai"], ["BrainBots", "Istri Waala", "Identities", "Content"]],
@@ -190,6 +200,7 @@
     return { m, navH, aw: document.documentElement.clientWidth - 2 * m, ah: innerHeight - navH - DOCK - 3 * m, fill: phone ? 1 : 0.86 };
   };
   const DOCK = 56;
+  const small = () => innerWidth < 800 || innerHeight < 560;                            // phones, either way up
   let intent = 0, wanted = null, on = null, target = null, lastW = 0, lastH = 0;
   const rest = (b) => { b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.tilt}deg) scale(${1 / b.k})`; };
 
@@ -210,7 +221,7 @@
       let x = (W - use) / 2;
       r.forEach((b) => {
         b.x = x; b.y = y; b.ph = h; b.pw = (h * b.w) / 100; x += b.pw + gap;
-        b.k = Math.max(1, Math.min((v.aw * v.fill) / b.pw, v.ah / h));
+        b.k = small() ? 1 : Math.max(1, Math.min((v.aw * v.fill) / b.pw, v.ah / h));
         b.el.style.width = b.pw * b.k + "px"; b.el.style.height = h * b.k + "px"; b.el.style.setProperty("--u", (h * b.k) / 100 + "px");
         rest(b);
       });
@@ -224,6 +235,7 @@
   function set(b) {
     if (b === on) return;
     entered = false;
+    if (small() || sheet.classList.contains("is-up")) return page(b);
     if (on) { const was = on; was.el.classList.remove("is-on"); rest(was); }
     on = b; target = null;
     wall.classList.toggle("is-zoomed", !!b);
@@ -250,7 +262,32 @@
     }
     fetching = false;
   }
-  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(sharpen, 1500); } }, { rootMargin: "200px" }).observe(stage);
+  new IntersectionObserver((es, io) => { if (es[es.length - 1].isIntersecting) { io.disconnect(); setTimeout(sharpen, 1500); } }, { rootMargin: "200px" }).observe(stage);
+  /* ---- phones: the open project as its own full-screen page ---- */
+  const sheet = document.createElement("section");
+  sheet.className = "ww__sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.tabIndex = -1;
+  document.body.append(sheet);
+  function page(b) {
+    const was = on; on = b; target = null;
+    showDock(b);
+    document.documentElement.classList.toggle("ww-lock", !!b);
+    sheet.classList.toggle("is-up", !!b);
+    if (window.lenis) window.lenis[b ? "stop" : "start"]();
+    if (!b) { if (was) was.el.querySelector(".ww__tile").focus({ preventScroll: true }); return; }
+    sheet.setAttribute("aria-label", b.name);
+    sheet.style.backgroundImage = BACK[b.name]; sheet.style.backgroundColor = TONE[b.name][0]; sheet.style.color = TONE[b.name][1];
+    sheet.innerHTML = `<button type="button" class="ww__x" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+      <div class="ww__page"><h3>${b.name}</h3><p class="ww__pkind">${b.kind}</p><p class="ww__pnote">${b.note}</p>${PHONE[b.name].map((r) => `<div class="ww__prow">${r.map((id) => {
+        const w = byId.get(id);
+        return `<button type="button" class="ww__print" data-i="${ORDER.indexOf(w)}" style="flex:${ratio(w).toFixed(4)} 1 0;background-image:url(${tileSrc(w)})" aria-label="Open ${w.title}"><img src="${tileSrc(w).replace("/tile/", "/zoom/")}" width="${w.w}" height="${w.h}" alt="" decoding="async"></button>`;
+      }).join("")}</div>`).join("")}</div>`;
+    sheet.scrollTop = 0;
+    if (!was) sheet.focus({ preventScroll: true });
+  }
+  sheet.addEventListener("click", (e) => {
+    if (e.target.closest(".ww__x")) { wanted = null; return set(null); }
+    const t = e.target.closest(".ww__print"); if (t) open(Number(t.dataset.i), t, false);
+  });
   /* ---- the switcher: while a project is open, all of them stay in reach along the bottom ---- */
   let entered = false;
   const dock = document.createElement("nav");
@@ -293,7 +330,7 @@
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || (e.clientX === px && e.clientY === py)) return;   // the page scrolling under a still mouse doesn't count
     px = e.clientX; py = e.clientY;
-    if (wall.classList.contains("is-open")) return;
+    if (wall.classList.contains("is-open") || small()) return;
     if (!on && !wall.contains(e.target)) return aim(null, 0);
     if (on) {
       const s = stage.getBoundingClientRect(), x = px - s.left, y = py - s.top, d = dock.getBoundingClientRect();
@@ -308,12 +345,12 @@
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { if (!wall.classList.contains("is-open")) aim(null, 90); });
   let openAt = 0;
-  addEventListener("scroll", () => { if (on && !wall.classList.contains("is-open") && Math.abs(scrollY - openAt) > 60) { wanted = null; clearTimeout(intent); set(null); } }, { passive: true });
+  addEventListener("scroll", () => { if (on && target && !wall.classList.contains("is-open") && Math.abs(scrollY - openAt) > 60) { wanted = null; clearTimeout(intent); set(null); } }, { passive: true });
   // touch: tap a project to zoom in, tap outside it to go back
-  document.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && on && !wall.classList.contains("is-open") && !on.el.contains(e.target) && !e.target.closest("#wlb, .ww__dock")) { wanted = null; set(null); } });
+  document.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && on && target && !wall.classList.contains("is-open") && !on.el.contains(e.target) && !e.target.closest("#wlb, .ww__dock")) { wanted = null; set(null); } });
   // keyboard: Tab into a project zooms it, Escape or leaving it goes back
-  track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { wanted = boards.find((b) => b.el.contains(e.target)); set(wanted); } });
-  track.addEventListener("focusout", (e) => { if (!wall.classList.contains("is-open") && e.target.matches(":focus-visible") && !track.contains(e.relatedTarget) && !dock.contains(e.relatedTarget)) { wanted = null; set(null); } });
+  track.addEventListener("focusin", (e) => { if (!small() && e.target.matches(":focus-visible")) { wanted = boards.find((b) => b.el.contains(e.target)); set(wanted); } });
+  track.addEventListener("focusout", (e) => { if (!small() && !wall.classList.contains("is-open") && e.target.matches(":focus-visible") && !track.contains(e.relatedTarget) && !dock.contains(e.relatedTarget)) { wanted = null; set(null); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && on && !wall.classList.contains("is-open")) { wanted = null; set(null); } });
 
   addEventListener("keydown", (e) => {                                                    // left / right arrows: previous / next project
@@ -422,7 +459,7 @@
   function visibleTile(i) {
     const s = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
     let best = null, bestArea = 0;
-    track.querySelectorAll(`.ww__tile[data-i="${i}"]`).forEach((t) => {
+    (sheet.classList.contains("is-up") ? sheet : track).querySelectorAll(`button[data-i="${i}"]`).forEach((t) => {
       const r = t.getBoundingClientRect();
       const vw = Math.min(r.right, s.right) - Math.max(r.left, s.left);
       const vh = Math.min(r.bottom, s.bottom, innerHeight) - Math.max(r.top, s.top, 0);
@@ -460,7 +497,7 @@
       closing = false;
       wall.classList.remove("is-open");
       document.documentElement.classList.remove("wlb-lock");
-      if (window.lenis) window.lenis.start();
+      if (window.lenis && !sheet.classList.contains("is-up")) window.lenis.start();
       if (byKeyboard) {
         const live = track.querySelector(`.ww__tile[data-i="${current}"]:not([tabindex])`);
         if (live) live.focus({ preventScroll: true });

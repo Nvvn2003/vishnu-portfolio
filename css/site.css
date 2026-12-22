@@ -463,5 +463,3 @@ html.wlb-lock { overflow: hidden; }
 .hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- works wall: case boards (one per project) ---------- */
-.ww__board { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y));
-  width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); z-index: 0; pointer-events: none; }

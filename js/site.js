@@ -172,7 +172,7 @@
     const measure = () => { halves = bands.map((t) => t.scrollWidth / 2); };   // measured once, not every frame
     measure(); addEventListener("resize", measure); if (document.fonts) document.fonts.ready.then(measure);
     const wrap = bands[0].closest(".bands");
-    if (wrap && "IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(wrap);
+    if (wrap && "IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }).observe(wrap);
     const step = () => {
       requestAnimationFrame(step);
       const v = scrollY - lastS; lastS = scrollY;
