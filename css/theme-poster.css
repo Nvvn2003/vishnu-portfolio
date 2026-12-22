@@ -170,6 +170,7 @@ html.is-loaded .pst__me { transform: translate(-50%, 0) !important; opacity: 1 !
   transform: rotate(var(--rot, -1deg)) scale(0.965); box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 1.8) rgba(0, 0, 0, 0.38); transition: transform .5s var(--ease); }
 .t-poster .ww__tile img { filter: none; }
 .t-poster .ww__tile.is-wait { opacity: 0; }
+.t-poster .ww__board.is-on .ww__tile.is-wait { opacity: 1; }   /* an open project never waits for the paste-in */
 .t-poster .ww__board.is-on .ww__tile.is-stuck:hover { transform: rotate(0deg) scale(1); z-index: 3; }
 .t-poster .ww__tile:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
 
