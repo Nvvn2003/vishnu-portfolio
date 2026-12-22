@@ -205,7 +205,7 @@
   const rest = (b) => { b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.tilt}deg) scale(${1 / b.k})`; };
 
   function measure() {
-    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;   // phone address bar sliding: ignore
+    if (innerWidth === lastW && (Math.abs(innerHeight - lastH) < 120 || sheet.classList.contains("is-up"))) return;   // phone address bar sliding: ignore
     lastW = innerWidth; lastH = innerHeight;
     wanted = null; clearTimeout(intent); set(null);
     const cs = getComputedStyle(wall.parentElement), W = stage.clientWidth;
@@ -266,6 +266,7 @@
   /* ---- phones: the open project as its own full-screen page ---- */
   const sheet = document.createElement("section");
   sheet.className = "ww__sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.tabIndex = -1;
+  sheet.setAttribute("data-lenis-prevent", "");                                        // the smooth-scroll library must leave fingers alone in here
   document.body.append(sheet);
   function page(b) {
     const was = on; on = b; target = null;
@@ -291,7 +292,7 @@
   /* ---- the switcher: while a project is open, all of them stay in reach along the bottom ---- */
   let entered = false;
   const dock = document.createElement("nav");
-  dock.className = "ww__dock"; dock.setAttribute("aria-label", "Switch project");
+  dock.className = "ww__dock"; dock.setAttribute("data-lenis-prevent", ""); dock.setAttribute("aria-label", "Switch project");
   boards.forEach((b) => {
     const t = document.createElement("button");
     t.type = "button"; t.textContent = b.name;
@@ -343,7 +344,7 @@
     }
     const b = under(); aim(b, b ? (on ? 160 : 110) : 120);
   }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { if (!wall.classList.contains("is-open")) aim(null, 90); });
+  document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !small() && !wall.classList.contains("is-open")) aim(null, 90); });
   let openAt = 0;
   addEventListener("scroll", () => { if (on && target && !wall.classList.contains("is-open") && Math.abs(scrollY - openAt) > 60) { wanted = null; clearTimeout(intent); set(null); } }, { passive: true });
   // touch: tap a project to zoom in, tap outside it to go back
