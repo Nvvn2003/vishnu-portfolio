@@ -363,7 +363,8 @@
   measure();
   let resizeTimer;
   addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 150); });
-  const again = () => { lastW = 0; measure(); };
+  // the page or its fonts finished loading late: re-measure, but never while someone has a project open (it would close on them)
+  const again = () => { if (on) return void setTimeout(again, 1000); lastW = 0; measure(); };
   addEventListener("load", again); if (document.fonts) document.fonts.ready.then(again);
 
   /* ---- you: rise into place, then drift a little as the page scrolls
