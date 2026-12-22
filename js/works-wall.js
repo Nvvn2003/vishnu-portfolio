@@ -22,130 +22,311 @@
   const G = (id, w, h, title, cat) => ({ id, w, h, title, cat, full: `assets/wall/full/${id}.jpg` });
 
   const WORKS = [
-    Q("keyvisual", 2000, 1116, "The Elements Collection", "Key Visual"),
-    Q("lineup", 2000, 1116, "The Five Eau de Parfums", "Packaging"),
-    Q("water", 1200, 1607, "Water", "Art Direction"),
-    Q("earth", 1200, 1607, "Earth", "Art Direction"),
-    Q("fire", 1200, 1607, "Fire", "Art Direction"),
-    Q("air", 1200, 1607, "Air", "Art Direction"),
-    Q("aether", 1200, 1607, "Aether", "Art Direction"),
-    Q("wardrobe", 2000, 1116, "The Wardrobe", "Packaging"),
-    Q("discovery", 1400, 1738, "The Discovery Set", "Packaging"),
-    Q("payday-vertical", 1100, 1971, "The Payday Ritual", "Campaign"),
-    Q("payday-square", 1400, 1400, "The Payday Ritual, Feed Format", "Social"),
-    // (gallery pieces below; their sharp versions live in assets/wall/full/)
-    G("poster-boy-ads", 2000, 1391, "Poster Boy Ads — Brand Identity", "Branding"),
-    G("bb-building-mockup", 2000, 1500, "BB Building — Architectural Mock", "Art Direction"),
-    G("demo-invite", 1410, 2000, "Demo Invite — Event Design", "Print"),
-    G("atom-thumbnail", 1820, 1024, "Atom — Content Thumbnail", "Content"),
-    G("ozone-thumbnail", 1920, 1080, "Ozone — Content Thumbnail", "Content"),
-    G("fish-aqua", 1080, 1080, "Fish Aqua — Visual Identity", "Branding"),
-    G("iphone-winter", 1493, 2000, "iPhone Winter — Product Shoot", "Product"),
-    G("ti-mockup", 2000, 1391, "TI — Brand Mockup", "Brand"),
-    G("missamma", 2000, 1391, "Missamma — Campaign", "Campaign"),
+    // Leaf: South Indian restaurant, branding and menu system
+    G("leaf-system", 2000, 1500, "Leaf — Restaurant Branding & Menu System", "Branding"),
+    G("leaf-cover", 1400, 1980, "Leaf — Menu Cover", "Menu Design"),
+    G("leaf-alacarte", 1400, 1980, "Leaf — À La Carte Menu", "Menu Design"),
+    G("leaf-meals", 2000, 1486, "Leaf — Full Leaf Meal Menu", "Menu Design"),
+    G("leaf-drinks", 840, 1980, "Leaf — Drinks Menu", "Menu Design"),
+    G("leaf-bill", 1200, 1800, "Leaf — Bill Holder", "Print"),
+    G("leaf-table-card", 1200, 1200, "Leaf — Table Card", "Print"),
+    // Cutting Chai: tea packaging
+    G("chai-adrak", 2000, 974, "Cutting Chai — Adrak (Ginger) Pack Label", "Packaging"),
+    G("chai-range", 2000, 1493, "Cutting Chai — Tea Packaging Range", "Packaging"),
+    G("chai-illustration", 1500, 2000, "Cutting Chai — Chai & Biscuit Illustration", "Illustration"),
+    G("chai-elaichi", 2000, 974, "Cutting Chai — Elaichi (Cardamom) Pack Label", "Packaging"),
+    G("chai-masala", 2000, 974, "Cutting Chai — Masala (Spiced) Pack Label", "Packaging"),
+    // Istri Waala: truck-art poster for an ironing service, English and Hindi
+    G("istri-poster-en", 1414, 2000, "Istri Waala — Ironing Service Poster", "Poster"),
+    G("istri-street-en", 1493, 2000, "Istri Waala — Poster on the Street", "Poster"),
+    G("istri-poster-hi", 1414, 2000, "Istri Waala — Ironing Service Poster (Hindi)", "Poster"),
+    G("istri-street-hi", 1493, 2000, "Istri Waala — Hindi Poster on the Street", "Poster"),
+    // QUINTET: five-elements perfume brand
+    Q("keyvisual", 2000, 1116, "Five Elements Perfume Key Visual", "Key Visual"),
+    Q("water", 1200, 1607, "Water Eau de Parfum, Lifestyle Shot", "Art Direction"),
+    Q("earth", 1200, 1607, "Earth Eau de Parfum, Lifestyle Shot", "Art Direction"),
+    Q("payday-vertical", 1100, 1971, "The Payday Ritual, Story Ad", "Campaign"),
+    Q("lineup", 2000, 1116, "Eau de Parfum Bottle Line-up", "Packaging"),
+    Q("wardrobe", 2000, 1116, "The Wardrobe, Perfume Gift Box", "Packaging"),
+    Q("fire", 1200, 1607, "Fire Eau de Parfum, Lifestyle Shot", "Art Direction"),
+    Q("air", 1200, 1607, "Air Eau de Parfum, Lifestyle Shot", "Art Direction"),
+    Q("aether", 1200, 1607, "Aether Eau de Parfum, Lifestyle Shot", "Art Direction"),
+    Q("payday-square", 1400, 1400, "The Payday Ritual, Feed Post", "Social"),
+    Q("discovery", 1400, 1738, "Discovery Set Packaging", "Packaging"),
+    // logo design
+    G("home8aura-logo", 2000, 1342, "Home8Aura — Logo Design", "Logo"),
+    G("poster-boy-ads", 2000, 1391, "Poster Boy Ads — Logo Design", "Logo"),
+    G("ti-mockup", 2000, 1391, "Tanu's Interio — Logo Design", "Logo"),
+    G("missamma", 2000, 1391, "Missamma — Andhra Restaurant Logo", "Logo"),
+    // BrainBots: robotics education
+    G("bb-building-mockup", 2000, 1500, "BrainBots — Logo on Building Signage", "Branding"),
+    G("demo-invite", 1410, 2000, "BrainBots — Summer Robotics Program Poster", "Print"),
+    G("bb-robotic-arm", 2000, 2000, "BrainBots — Robotic Arm Workshop Poster", "Poster"),
+    // social and content
+    G("nuke-mars-thumbnail", 1672, 941, "Nuke Mars — Video Thumbnail", "Content"),
+    G("atom-thumbnail", 1820, 1024, "BGMI Live — Stream Thumbnail", "Content"),
+    G("ozone-thumbnail", 1920, 1080, "Ozone Is Live — Stream Thumbnail", "Content"),
+    G("fish-aqua", 1080, 1080, "Aquarium Craze — Social Media Ad", "Social"),
   ];
   const byId = new Map(WORKS.map((w) => [w.id, w]));
 
-  /* ---- the collage, left to right: block → strips (top to bottom) → pieces ---- */
-  // three strips per block keeps every tile small (about a quarter to two
-  // fifths of the wall's height) while sizes still vary with each design
-  const SHEET = [
-    [["poster-boy-ads"], ["quintet-water", "demo-invite"], ["atom-thumbnail"]],
-    [["quintet-fire", "quintet-discovery"], ["ti-mockup"], ["quintet-keyvisual"]],
-    [["ozone-thumbnail"], ["fish-aqua"], ["missamma"]],
-    [["quintet-earth", "iphone-winter"], ["quintet-wardrobe"], ["quintet-payday-vertical", "quintet-aether"]],
-    [["quintet-lineup"], ["bb-building-mockup"], ["quintet-air", "quintet-payday-square"]],
+  /* ---- project boards ----
+     Every board reads in the same order: name + note, the HERO big underneath (product shot or
+     strongest image), then the posters, then the details. You only say what sits beside what:
+     row(...) = side by side at one height, col(...) = stacked at one width, HEAD = the name + note strip.
+     The sizes are solved so every outer edge lines up. A board is 100 units tall. */
+  const row = (...kids) => ({ kids, dir: "row" }), col = (...kids) => ({ kids, dir: "col" }), HEAD = { head: 20 };
+  const BOARDS = [
+    { name: "Leaf", kind: "Restaurant identity & menu system", note: "Branding and a full menu system for a South Indian meals restaurant.",
+      grid: row(col(HEAD, "leaf-system"), col(row("leaf-cover", "leaf-alacarte", "leaf-drinks"), row("leaf-meals", "leaf-bill", "leaf-table-card"))) },
+    { name: "Cutting Chai", kind: "Tea packaging", note: "Packaging for a three-flavour chai range: Adrak, Masala and Elaichi.",
+      grid: row(col(HEAD, row("chai-range", "chai-illustration")), col("chai-adrak", "chai-masala", "chai-elaichi")) },
+    { name: "Istri Waala", kind: "Street poster, English & Hindi", note: "A street poster for a neighbourhood ironing service, in two languages.",
+      grid: row(col(HEAD, row("istri-street-en", "istri-poster-en")), col("istri-poster-hi", "istri-street-hi")) },
+    { name: "QUINTET", kind: "Perfume brand, packaging & campaign", note: "A five-elements perfume brand: bottles, gift boxes, a campaign and lifestyle shoots.",
+      grid: row(col(row(col(HEAD, "quintet-keyvisual"), "quintet-payday-vertical"), row("quintet-water", "quintet-earth", "quintet-fire", "quintet-air", "quintet-aether")),
+        col("quintet-lineup", "quintet-wardrobe", row("quintet-discovery", "quintet-payday-square"))) },
+    { name: "Identities", kind: "Logo design", note: "Logos for small businesses: interiors, food, homes and advertising.",
+      grid: row(col(HEAD, "home8aura-logo"), col("poster-boy-ads", "ti-mockup", "missamma")) },
+    { name: "BrainBots", kind: "Robotics education brand", note: "Signage, posters and workshops for a robotics brand.",
+      grid: row(col(HEAD, "bb-robotic-arm"), col("bb-building-mockup", "demo-invite")) },
+    { name: "Content", kind: "Thumbnails & social ads", note: "Video and stream thumbnails, plus a social ad for an aquarium studio.",
+      grid: col({ head: 16 }, row(col("atom-thumbnail", "nuke-mars-thumbnail"), col("ozone-thumbnail", row("fish-aqua", { note: 0.702 })))) /* every thumbnail the same size (his rule): none is the hero */ },
   ];
-  const GAP = 1.4;  // space between tiles, in units
-  const SPEED = 8;  // units per second — one speed for the whole sheet
+  const EDGE = 5, GUT = 2.6, LEAN = [-0.6, 0.5, -0.4, 0.7, -0.5, 0.4];
+  // each part's width is a straight line of its height (w = a*h + b), so any nesting can be solved exactly
+  const line = (n) => {
+    if (typeof n === "string") { const w = byId.get(n); return { a: w.w / w.h, b: 0 }; }
+    if (n.note) return { a: n.note, b: 0 };                                               // the note as a cell of the grid: width / height
+    const gaps = GUT * (n.kids.length - 1);
+    if (n.dir === "row") return n.kids.map(line).reduce((t, k) => ({ a: t.a + k.a, b: t.b + k.b }), { a: 0, b: gaps });
+    let A = 0, B = -gaps;
+    n.kids.forEach((k) => { if (k.head) B -= k.head; else { const l = line(k); A += 1 / l.a; B += l.b / l.a; } });
+    return { a: 1 / A, b: B / A };
+  };
+  const place = (n, x, y, w, h, b) => {
+    if (typeof n === "string") return b.pieces.push({ id: n, x, y, w, h, r: LEAN[b.pieces.length % LEAN.length], z: 1 });
+    if (n.head) return (b.strip = { x, y, w, h });
+    if (n.note) return (b.cell = { x, y, w, h });
+    n.kids.forEach((k) => {
+      if (n.dir === "row") { const l = line(k), kw = l.a * h + l.b; place(k, x, y, kw, h, b); x += kw + GUT; }
+      else { const l = k.head ? 0 : line(k), kh = k.head || (w - l.b) / l.a; place(k, x, y, w, kh, b); y += kh + GUT; }
+    });
+  };
+  BOARDS.forEach((b) => {
+    const l = line(b.grid), h = 100 - 2 * EDGE, w = l.a * h + l.b;
+    b.pieces = []; b.w = +(w + 2 * EDGE).toFixed(2);
+    place(b.grid, EDGE, EDGE, w, h, b);
+    b.nw = Math.min(36, b.strip.w - b.name.length * 4.55 - 3);          // the note sits at the right end of the strip, clear of the name
+  });
+  /* how the projects sit together, by screen shape (names from BOARDS) */
+  const ROWS = {
+    wide: [["Leaf", "QUINTET", "Cutting Chai"], ["BrainBots", "Istri Waala", "Identities", "Content"]],
+    square: [["Leaf", "QUINTET"], ["Cutting Chai", "BrainBots"], ["Istri Waala", "Identities", "Content"]],
+    tall: [["QUINTET"], ["Leaf", "BrainBots"], ["Cutting Chai", "Istri Waala"], ["Identities", "Content"]],
+  };
+  /* each project's own colour, and the text colour that reads on it */
+  const TONE = {
+    "Leaf": ["#23513a", "#f3efe2"], "Cutting Chai": ["#14606a", "#fff3d6"], "Istri Waala": ["#a8272b", "#fff1d0"], "QUINTET": ["#2c3150", "#f1e9dc"],
+    "Identities": ["#e9e2d2", "#17161a"], "BrainBots": ["#8ccaf5", "#0b1c3d"], "Content": ["#5a2cb8", "#ffffff"],
+  };
+  /* ---- the backdrop behind each project: a plain gradient in its own brand colours (his rule: no shapes or patterns) ---- */
+  const glow = (at, light, from, to) => `radial-gradient(120% 130% at ${at}, ${light} 0%, transparent 62%), linear-gradient(135deg, ${from}, ${to})`;
+  const BACK = {
+    "Leaf": glow("100% 0%", "#6fa544", "#1d5a3c", "#0b2a1c"),
+    "Cutting Chai": glow("100% 100%", "#d98a2b", "#0f6470", "#0a3942"),
+    "Istri Waala": glow("100% 100%", "#f0932b", "#b3202c", "#7d1230"),
+    "QUINTET": glow("100% 100%", "#d58a63", "#1f2550", "#4a3566"),
+    "Identities": glow("100% 100%", "#d9a273", "#f6f0e4", "#e6d6bd"),
+    "BrainBots": glow("100% 100%", "#2f6fe0", "#c4e6ff", "#7dbcf5"),
+    "Content": glow("100% 100%", "#ff4f8b", "#4a1fb8", "#7a2bd0"),
+  };
+  const TILT = [-0.7, 0.5, 0.8, 0.6, -0.5, 0.7, -0.8];
 
-  // browsing order in the preview follows the collage as you see it
-  const ORDER = SHEET.flat(2).map((id) => byId.get(id));
+  // browsing order in the preview follows the boards as you see them
+  const ORDER = BOARDS.flatMap((b) => b.pieces.map((pc) => byId.get(pc.id)));
   const ratio = (w) => w.w / w.h;
   const tileSrc = (w) => `assets/wall/tile/${w.id}.jpg`;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function layoutSheet() {
-    const tiles = [];
-    let x = 0;
-    for (const block of SHEET) {
-      const strips = block.map((ids) => ids.map((id) => byId.get(id)));
-      const sums = strips.map((s) => s.reduce((a, w) => a + ratio(w), 0));
-      // solve the block width so the strips stack to exactly 100 units tall
-      let inv = 0, extra = 0;
-      strips.forEach((s, k) => { inv += 1 / sums[k]; extra += ((s.length - 1) * GAP) / sums[k]; });
-      const bw = (100 - (strips.length - 1) * GAP + extra) / inv;
-      let y = 0;
-      strips.forEach((s, k) => {
-        const h = (bw - (s.length - 1) * GAP) / sums[k];
-        let sx = x;
-        s.forEach((w) => {
-          const tw = h * ratio(w);
-          tiles.push({ work: w, x: sx, y, w: tw, h });
-          sx += tw + GAP;
-        });
-        y += h + GAP;
-      });
-      x += bw + GAP;
-    }
-    return { tiles, width: x };
-  }
-
-  /* ---- build the moving track ----
-     The track holds two identical halves and slides exactly one half, so the
-     loop is seamless. Each half repeats the sheet as often as needed to span
-     the screen (on today's sizes once is enough). */
+  /* ---- the wall ----
+     Every project is on screen at once. Hover one (tap on phones, Tab on a keyboard) and it
+     grows out of its place to fill the screen; leave it and it drops back. */
   const stage = wall.querySelector(".ww__stage");
   const track = wall.querySelector(".ww__track");
-  const sheet = layoutSheet();
-  let perHalf = 0;
+  const head = wall.parentElement.querySelector(".head");
+  const boards = BOARDS.map((b, k) => {
+    const el = document.createElement("article");
+    el.className = "ww__board";
+    el.style.setProperty("--tone", TONE[b.name][0]); el.style.backgroundImage = BACK[b.name]; el.style.setProperty("--on-tone", TONE[b.name][1]);
+    const at = b.cell || { x: b.strip.x + b.strip.w - b.nw, y: 6, w: b.nw, h: 17 };
+    el.style.setProperty("--nx", at.x); el.style.setProperty("--ny", at.y); el.style.setProperty("--nw", at.w); el.style.setProperty("--nh", at.h);
+    el.style.setProperty("--kw", b.cell ? b.strip.w : b.strip.w - b.nw - 3);
+    el.innerHTML = `<header class="ww__bhead"><h3 class="ww__bname">${b.name}</h3><p class="ww__bkind">${b.kind}</p></header><p class="ww__note">${b.note}</p>`;
+    b.pieces.forEach((pc) => {
+      const w = byId.get(pc.id), btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ww__tile";
+      btn.dataset.i = String(ORDER.indexOf(w));
+      btn.dataset.rot = String(pc.r);
+      const put = { x: pc.x, y: pc.y, w: pc.w, h: pc.h };
+      for (const key in put) btn.style.setProperty("--" + key, put[key].toFixed(3));
+      btn.style.zIndex = String(pc.z + 1);
+      btn.setAttribute("aria-label", `Open ${w.title}`);
+      const img = document.createElement("img");
+      img.src = tileSrc(w); img.width = w.w; img.height = w.h;
+      img.alt = ""; img.decoding = "async"; img.draggable = false;
+      btn.append(img);
+      el.append(btn);
+    });
+    return { ...b, el, tilt: TILT[k % TILT.length], x: 0, y: 0, pw: 0, ph: 0 };
+  });
+  track.replaceChildren(...boards.map((b) => b.el));
 
-  function build() {
-    const box = stage.getBoundingClientRect();
-    if (!box.height) return;
-    const visibleUnits = box.width / (box.height / 100);
-    const need = Math.max(1, Math.ceil(visibleUnits / sheet.width));
-    if (need === perHalf) return;
-    perHalf = need;
+  // the zoomed size: as big as the window allows. Boards are laid out at this size and shrunk to sit on the
+  // wall, so a zoom ends at scale 1 with the picture already drawn: nothing is redrawn while it moves.
+  const view = () => {
+    const phone = innerWidth < 800, m = phone ? 8 : 16, navH = phone ? 70 : 84;
+    return { m, navH, aw: document.documentElement.clientWidth - 2 * m, ah: innerHeight - navH - DOCK - 3 * m, fill: phone ? 1 : 0.86 };
+  };
+  const DOCK = 56;
+  let intent = 0, wanted = null, on = null, target = null, lastW = 0, lastH = 0;
+  const rest = (b) => { b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.tilt}deg) scale(${1 / b.k})`; };
 
-    const copies = reduced ? perHalf : perHalf * 2;
-    const liveCopy = reduced ? 0 : perHalf; // the copy on screen when the loop starts
-    const frag = document.createDocumentFragment();
-    for (let c = 0; c < copies; c++) {
-      sheet.tiles.forEach((t) => {
-        const w = t.work;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ww__tile";
-        btn.dataset.i = String(ORDER.indexOf(w));
-        btn.style.setProperty("--x", (t.x + c * sheet.width).toFixed(3));
-        btn.style.setProperty("--y", t.y.toFixed(3));
-        btn.style.setProperty("--w", t.w.toFixed(3));
-        btn.style.setProperty("--h", t.h.toFixed(3));
-        if (c === liveCopy) btn.setAttribute("aria-label", `Open ${w.title}`);
-        else { btn.tabIndex = -1; btn.setAttribute("aria-hidden", "true"); }
-
-        const img = document.createElement("img");
-        img.src = tileSrc(w);
-        img.width = w.w; img.height = w.h;
-        img.alt = ""; img.decoding = "async"; img.draggable = false;
-
-        const lbl = document.createElement("span");
-        lbl.className = "ww__lbl";
-        lbl.textContent = w.cat;
-
-        btn.append(img, lbl);
-        frag.appendChild(btn);
+  function measure() {
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;   // phone address bar sliding: ignore
+    lastW = innerWidth; lastH = innerHeight;
+    wanted = null; clearTimeout(intent); set(null);
+    const cs = getComputedStyle(wall.parentElement), W = stage.clientWidth;
+    const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom);
+    const gap = Math.max(8, W * 0.011), shape = W / Math.max(room, 1);
+    const rows = (shape > 1.5 ? ROWS.wide : shape > 0.85 ? ROWS.square : ROWS.tall).map((r) => r.map((n) => boards.find((b) => b.name === n)));
+    const tall = (w) => rows.reduce((h, r) => h + (w - gap * (r.length - 1)) / r.reduce((a, b) => a + b.w / 100, 0), gap * (rows.length - 1));
+    let use = W; while (tall(use) > Math.max(room, 300) && use > W * 0.6) use -= 4;   // short windows: a little narrower, never cut off
+    const v = view();
+    let y = 0;
+    rows.forEach((r) => {
+      const h = (use - gap * (r.length - 1)) / r.reduce((a, b) => a + b.w / 100, 0);
+      let x = (W - use) / 2;
+      r.forEach((b) => {
+        b.x = x; b.y = y; b.ph = h; b.pw = (h * b.w) / 100; x += b.pw + gap;
+        b.k = Math.max(1, Math.min((v.aw * v.fill) / b.pw, v.ah / h));
+        b.el.style.width = b.pw * b.k + "px"; b.el.style.height = h * b.k + "px"; b.el.style.setProperty("--u", (h * b.k) / 100 + "px");
+        rest(b);
       });
-    }
-    track.replaceChildren(frag);
-    track.style.setProperty("--sheet", sheet.width.toFixed(3));
-    track.style.setProperty("--copies", String(copies));
-    track.style.animationDuration = `${((sheet.width * perHalf) / SPEED).toFixed(2)}s`;
+      y += h + gap;
+    });
+    stage.style.height = y - gap + "px";
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
-  build();
+
+  // the zoomed size: as big as the window allows, in the centre of the screen
+  function set(b) {
+    if (b === on) return;
+    entered = false;
+    if (on) { const was = on; was.el.classList.remove("is-on"); rest(was); }
+    on = b; target = null;
+    wall.classList.toggle("is-zoomed", !!b);
+    if (siteCursor) siteCursor.classList.remove("is-view");
+    showDock(b);
+    if (!b) return;
+    const s = stage.getBoundingClientRect(), { m, navH, aw, ah } = view(), w = b.pw * b.k, h = b.ph * b.k;
+    const left = m + (aw - w) / 2, top = navH + m + (ah - h) / 2;                          // centred, between the menu and the switcher
+    openAt = scrollY;
+    target = { x: left - s.left, y: top - s.top, w, h };
+    b.el.classList.add("is-on", "is-up", "is-armed");
+    b.el.style.transform = `translate(${target.x}px, ${target.y}px)`;
+  }
+  // sharper copies for the pieces that end up large, fetched quietly in advance (never during a zoom)
+  let fetching = false;
+  async function sharpen() {
+    if (fetching) return; fetching = true;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const t of track.querySelectorAll(".ww__tile")) {
+      const img = t.firstElementChild;
+      if (img.dataset.sharp || t.offsetHeight * dpr < 480) continue;
+      const big = new Image(); big.src = tileSrc(ORDER[+t.dataset.i]).replace("/tile/", "/zoom/");
+      try { await big.decode(); while (on) await new Promise((r) => setTimeout(r, 400)); img.src = big.src; img.dataset.sharp = "1"; } catch (e) { /* keep the small one */ }
+    }
+    fetching = false;
+  }
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(sharpen, 1500); } }, { rootMargin: "200px" }).observe(stage);
+  /* ---- the switcher: while a project is open, all of them stay in reach along the bottom ---- */
+  let entered = false;
+  const dock = document.createElement("nav");
+  dock.className = "ww__dock"; dock.setAttribute("aria-label", "Switch project");
+  boards.forEach((b) => {
+    const t = document.createElement("button");
+    t.type = "button"; t.textContent = b.name;
+    t.style.setProperty("--tone", TONE[b.name][0]); t.style.setProperty("--on-tone", TONE[b.name][1]);
+    t.addEventListener("click", () => { wanted = b; clearTimeout(intent); set(b); });
+    b.tab = t; dock.append(t);
+  });
+  document.body.append(dock);
+  function showDock(b) {
+    dock.classList.toggle("is-up", !!b);
+    boards.forEach((q) => { if (q === b) q.tab.setAttribute("aria-current", "true"); else q.tab.removeAttribute("aria-current"); });
+    if (b && dock.scrollWidth > dock.clientWidth) dock.scrollTo({ left: b.tab.offsetLeft - (dock.clientWidth - b.tab.offsetWidth) / 2, behavior: "smooth" });
+  }
+  const siteCursor = document.querySelector(".cursor");
+  boards.forEach((b) => b.el.addEventListener("transitionend", (e) => {
+    if (e.target !== b.el || e.propertyName !== "transform") return;
+    if (b !== on) b.el.classList.remove("is-up", "is-armed");
+  }));
+
+  // which project is under the pointer (worked out from positions, so moving pictures can't make it flicker)
+  let px = -1, py = -1;
+  function under() {
+    const s = stage.getBoundingClientRect(), x = px - s.left, y = py - s.top;
+    const inside = (r, w, h) => x >= r.x && x <= r.x + w && y >= r.y && y <= r.y + h;
+    // still on the big version, or still on the spot it grew from: keep it open (no flicker for the corner projects)
+    if (on && target && (inside(target, target.w, target.h) || inside(on, on.pw, on.ph))) return on;
+    return boards.find((b) => x >= b.x && x <= b.x + b.pw && y >= b.y && y <= b.y + b.ph) || null;
+  }
+  function aim(b, wait) {
+    if (b === wanted) return;
+    if (wanted && wanted !== on && !wanted.el.classList.contains("is-up")) wanted.el.classList.remove("is-armed");
+    if (b) b.el.classList.add("is-armed");                                              // draw it at full size now, a moment before it moves
+    wanted = b; clearTimeout(intent);
+    intent = setTimeout(() => set(wanted), wait);
+  }
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || (e.clientX === px && e.clientY === py)) return;   // the page scrolling under a still mouse doesn't count
+    px = e.clientX; py = e.clientY;
+    if (wall.classList.contains("is-open")) return;
+    if (!on && !wall.contains(e.target)) return aim(null, 0);
+    if (on) {
+      const s = stage.getBoundingClientRect(), x = px - s.left, y = py - s.top, d = dock.getBoundingClientRect();
+      const onSpot = x >= on.x && x <= on.x + on.pw && y >= on.y && y <= on.y + on.ph;
+      const onBig = x >= target.x && x <= target.x + target.w && y >= target.y && y <= target.y + target.h;
+      if (onBig || !onSpot) entered = true;                                              // the bar never reacts to a pointer that was already sitting there
+      const tab = entered && boards.find((q) => q.tab.contains(e.target));
+      if (tab) return aim(tab, 70);
+      if (py >= target.y + target.h + s.top && px >= d.left && px <= d.right) return aim(on, 0);   // on the way down to the bar: stay open
+    }
+    const b = under(); aim(b, b ? (on ? 160 : 110) : 120);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { if (!wall.classList.contains("is-open")) aim(null, 90); });
+  let openAt = 0;
+  addEventListener("scroll", () => { if (on && !wall.classList.contains("is-open") && Math.abs(scrollY - openAt) > 60) { wanted = null; clearTimeout(intent); set(null); } }, { passive: true });
+  // touch: tap a project to zoom in, tap outside it to go back
+  document.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && on && !wall.classList.contains("is-open") && !on.el.contains(e.target) && !e.target.closest("#wlb, .ww__dock")) { wanted = null; set(null); } });
+  // keyboard: Tab into a project zooms it, Escape or leaving it goes back
+  track.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { wanted = boards.find((b) => b.el.contains(e.target)); set(wanted); } });
+  track.addEventListener("focusout", (e) => { if (!wall.classList.contains("is-open") && e.target.matches(":focus-visible") && !track.contains(e.relatedTarget) && !dock.contains(e.relatedTarget)) { wanted = null; set(null); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && on && !wall.classList.contains("is-open")) { wanted = null; set(null); } });
+
+  addEventListener("keydown", (e) => {                                                    // left / right arrows: previous / next project
+    if (!on || wall.classList.contains("is-open") || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    e.preventDefault(); clearTimeout(intent);
+    wanted = boards[(boards.indexOf(on) + (e.key === "ArrowRight" ? 1 : -1) + boards.length) % boards.length]; set(wanted);
+  });
+
+  measure();
   let resizeTimer;
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 150); });
+  const again = () => { lastW = 0; measure(); };
+  addEventListener("load", again); if (document.fonts) document.fonts.ready.then(again);
 
   /* ---- you: rise into place, then drift a little as the page scrolls
      (the breathing idle itself lives in the CSS) ---- */
@@ -175,10 +356,9 @@
     drift();
   }
 
-  /* ---- the site's custom cursor turns to "VIEW" over a piece ---- */
-  const siteCursor = document.querySelector(".cursor");
+  /* ---- the site's custom cursor turns to "VIEW" over a piece in the zoomed project ---- */
   if (siteCursor) {
-    track.addEventListener("mouseover", (e) => { if (e.target.closest(".ww__tile")) siteCursor.classList.add("is-view"); });
+    track.addEventListener("mouseover", (e) => { if (e.target.closest(".ww__board.is-on .ww__tile")) siteCursor.classList.add("is-view"); });
     track.addEventListener("mouseout", (e) => { if (e.target.closest(".ww__tile")) siteCursor.classList.remove("is-view"); });
   }
 
@@ -240,7 +420,7 @@
 
   // the on-screen copy of a piece (for the expand / shrink-back animation)
   function visibleTile(i) {
-    const s = stage.getBoundingClientRect();
+    const s = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
     let best = null, bestArea = 0;
     track.querySelectorAll(`.ww__tile[data-i="${i}"]`).forEach((t) => {
       const r = t.getBoundingClientRect();
@@ -309,7 +489,8 @@
   }
 
   track.addEventListener("click", (e) => {
-    const tile = e.target.closest(".ww__tile");
+    const tile = e.target.closest(".ww__tile"), b = boards.find((q) => q.el.contains(e.target));
+    if (b && b !== on) { wanted = b; clearTimeout(intent); return set(b); }          // first click or tap zooms the project
     if (tile) open(Number(tile.dataset.i), tile, e.detail === 0);
   });
   btnClose.addEventListener("click", close);

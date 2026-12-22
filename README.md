@@ -15,7 +15,7 @@ css/
 js/
   site.js             menu, scrolling, animations, number count-ups
   theme-poster.js     sizes your name on the cover; makes the work prints fly in and stick
-  works-wall.js       the "Selected Work" wall and its full-size previews
+  works-wall.js       the "Selected Work" project boards and full-size previews
   fun.js              hidden easter eggs
 assets/
   about/              the About portrait (a large and a small version)
@@ -37,6 +37,8 @@ CNAME, .nojekyll      GitHub Pages settings
 2. Make two web versions of it: a small one 440 pixels tall in `assets/wall/tile/`, and a
    sharp one no bigger than 2000 pixels in `assets/wall/full/` — both keeping the original
    shape, and both named after the piece, like `new-brand.jpg`.
+   Also put a copy up to 1000 pixels tall in `assets/wall/zoom/`, and add the piece's name
+   to its project's `grid` in `BOARDS` (same file as the next step).
 3. In `js/works-wall.js`, copy one line inside `WORKS` (the numbers are the pixel size of
    the sharp version), then add its name to a strip in `SHEET` so it appears in the collage.
    Tiles are sized from those numbers, so a piece is never cropped.

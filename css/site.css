@@ -349,33 +349,13 @@ body.comic-sans, body.comic-sans * { font-family: "Comic Sans MS", "Comic Sans",
 .hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
 /* =========================================================
-   WORKS WALL — one collage of work drifting left → right
-   behind Vishnu, with click-to-expand full previews.
-   Every tile keeps its design's real proportions, so no piece
-   is ever cropped. The wall is 100 "units" tall and --u turns
-   a unit into a real size, so the collage scales as one piece.
-   Tiles are built by js/works-wall.js — to add work, add a line
-   to WORKS there and drop it into the SHEET layout.
+   WORKS WALL: every project on one screen, each on its own board.
+   A board is 100 "units" tall and --u is one unit in pixels, so it
+   scales as one piece. Built and laid out by js/works-wall.js.
    ========================================================= */
-.ww { container-type: inline-size; position: relative; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
-.ww__stage {
-  --S: 42cqw; --u: calc(var(--S) / 100);
-  position: relative; height: var(--S); overflow: hidden; overflow: clip;
-}
-@container (max-width: 1000px) { .ww__stage { --S: 50cqw; } }
-@container (max-width: 600px)  { .ww__stage { --S: 90cqw; } }
-
-/* one sheet of work, drawn twice, sliding left → right forever */
-.ww__track {
-  position: absolute; top: 0; left: 0; height: 100%;
-  width: calc(var(--u) * var(--sheet, 0) * var(--copies, 2));
-  animation: ww-ltr 60s linear infinite; will-change: transform;
-}
-@keyframes ww-ltr { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
-.ww:hover .ww__track,
-.ww:has(.ww__tile:focus-visible) .ww__track,
-.ww.is-open .ww__track { animation-play-state: paused; }
-
+.ww { position: relative; z-index: 2; }
+.ww__stage { position: relative; }
+.ww__track { position: absolute; inset: 0; }
 .ww__tile {
   position: absolute; padding: 0; border: 0; overflow: hidden; cursor: pointer;
   background: var(--bg-soft); border-radius: 3px;
@@ -405,9 +385,6 @@ body.comic-sans, body.comic-sans * { font-family: "Comic Sans MS", "Comic Sans",
 /* a soft shadow behind you, so you read clearly against the work */
 .ww__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: radial-gradient(ellipse 36cqw 34cqw at 50% 105%, rgba(10,10,10,0.72), rgba(10,10,10,0.35) 55%, transparent 78%); }
-/* and a fade into the page at the far left and right */
-.ww__stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, var(--bg), transparent 5%, transparent 95%, var(--bg)); }
 
 .ww__person {
   position: absolute; left: 50%; bottom: 0; width: 58cqw; z-index: 3; pointer-events: none;
@@ -441,8 +418,6 @@ body.comic-sans, body.comic-sans * { font-family: "Comic Sans MS", "Comic Sans",
   background: linear-gradient(to bottom, transparent, var(--bg)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ww__stage { overflow-x: auto; overflow-y: hidden; }
-  .ww__track { animation: none; }
   .ww__person-in { opacity: 1; transform: none; transition: none; }
   .ww__person-stack, .ww__arm { animation: none; }
 }
@@ -486,3 +461,7 @@ html.wlb-lock { overflow: hidden; }
 
 /* ---------- SPAM TRAP (contact form honeypot) ---------- */
 .hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- works wall: case boards (one per project) ---------- */
+.ww__board { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); z-index: 0; pointer-events: none; }

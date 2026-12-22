@@ -39,6 +39,13 @@
   const onCover = () => { if (nav) nav.classList.toggle("on-cover", hero.getBoundingClientRect().bottom > nav.offsetHeight); };
   addEventListener("scroll", onCover, { passive: true }); addEventListener("resize", onCover); onCover();
 
+  // ---------- On Film: the loops play only while you can see them ----------
+  const loops = document.querySelectorAll(".film video");
+  if (loops.length && !reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.15 });
+    loops.forEach((v) => { v.muted = true; io.observe(v); });
+  }
+
   // ---------- Selected Work: each print flies in and sticks as it enters the wall ----------
   const wallTrack = document.querySelector(".ww__track"), wallStage = document.querySelector(".ww__stage");
   if (wallTrack && wallStage) {
@@ -47,7 +54,7 @@
     const TR = [-1.8, 1.2, -0.6, 2.2, -2.4, 0.8, 1.6, -1.2, 2.6, -0.4, 1.9, -2.1];
     let tiles = [];
     // the same piece gets the same angle and tape in every copy of the loop
-    const dress = (el) => { const i = +el.dataset.i || 0; el.style.setProperty("--rot", ROT[i % ROT.length] + "deg"); el.style.setProperty("--tx", TX[(i * 5) % TX.length] + "%"); el.style.setProperty("--tr", TR[(i * 7) % TR.length] + "deg"); };
+    const dress = (el) => { const i = +el.dataset.i || 0; el.style.setProperty("--rot", (el.dataset.rot != null ? el.dataset.rot : ROT[i % ROT.length]) + "deg"); /* the board sets each tilt */ el.style.setProperty("--tx", TX[(i * 5) % TX.length] + "%"); el.style.setProperty("--tr", TR[(i * 7) % TR.length] + "deg"); };
     const unstick = (el) => { el._stuck = false; el.classList.remove("is-stuck"); if (!reduce) el.classList.add("is-wait"); };
     const refresh = () => { tiles = [...wallTrack.querySelectorAll(".ww__tile")]; tiles.forEach((el) => { dress(el); if (reduce) { el._stuck = true; el.classList.add("is-stuck"); } else unstick(el); }); };
     new MutationObserver(refresh).observe(wallTrack, { childList: true }); refresh();
@@ -60,10 +67,10 @@
       const dx = dir * (28 + Math.random() * 30), dy = -(25 + Math.random() * 45), spin = dir * (10 + Math.random() * 14);
       el.classList.remove("is-wait");
       const a = el.animate([
-        { opacity: 0, transform: `translate(${dx}%, ${dy}%) rotate(${r + spin}deg) scale(1.35)`, boxShadow: "0 4cqw 6cqw rgba(0,0,0,.3)" },
+        { opacity: 0, transform: `translate(${dx}%, ${dy}%) rotate(${r + spin}deg) scale(1.35)` },
         { opacity: 1, offset: 0.45 },
-        { transform: `translate(0, 0) rotate(${r - dir * 1.2}deg) scale(0.885)`, boxShadow: "0 0.25cqw 0.5cqw rgba(0,0,0,.6)", offset: 0.78 },
-        { opacity: 1, transform: `rotate(${r}deg) scale(0.92)`, boxShadow: "0 0.7cqw 1.4cqw rgba(0,0,0,.55)" },
+        { transform: `translate(0, 0) rotate(${r - dir * 1.2}deg) scale(0.93)`, offset: 0.78 },
+        { opacity: 1, transform: `rotate(${r}deg) scale(0.965)` },
       ], { duration: 820, delay, easing: "cubic-bezier(.3,.7,.2,1)", fill: "backwards" });
       a.finished.then(() => { el._fly = false; if (el._stuck) el.classList.add("is-stuck"); }, () => { el._fly = false; });
     }
@@ -74,12 +81,12 @@
     if (!reduce) (function paste() {
       requestAnimationFrame(paste);
       if ((paste.n = (paste.n || 0) + 1) % 5) return;
+      if (!tiles.some((el) => !el._stuck)) return;   // all up: no more measuring
       if (!wallSeen || document.documentElement.classList.contains("wlb-lock")) return;
       const s = wallStage.getBoundingClientRect(); let n = 0;
       for (const el of tiles) {
         const b = el.getBoundingClientRect();
         if (!el._stuck) { if (b.left < s.right - s.width * 0.015 && b.right > s.left + s.width * 0.015) stick(el, Math.min(n++ * 55, 1100)); }
-        else if (!el._fly && (b.right < s.left - 20 || b.left > s.right + 20)) unstick(el); // off-screen: it gets pasted again next time round
       }
     })();
   }
@@ -196,21 +203,6 @@
 
   if (reduce) return;
 
-
-  // Selected Work: the wall keeps its own pace, speeds up while you scroll down
-  // and runs backwards for a moment when you scroll up
-  const track = document.querySelector(".ww__track");
-  if (track && track.getAnimations) {
-    let last = scrollY, boost = 0;
-    addEventListener("scroll", () => { const d = scrollY - last; last = scrollY; boost = Math.max(-6, Math.min(8, boost + d * 0.04)); }, { passive: true });
-    (function spin() {
-      requestAnimationFrame(spin);
-      const a = track.getAnimations()[0]; if (!a) return;
-      boost *= 0.92;
-      const rate = 1 + boost;
-      if (Math.abs(a.playbackRate - rate) > 0.01) a.updatePlaybackRate ? a.updatePlaybackRate(rate) : (a.playbackRate = rate);
-    })();
-  }
 
   // pointer parallax: name drifts against you, which sells the depth
   let tx = 0, ty = 0, x = 0, y = 0;
