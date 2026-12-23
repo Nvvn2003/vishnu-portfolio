@@ -215,6 +215,10 @@ html.is-loaded .pst__me { transform: translate(-50%, 0) !important; opacity: 1 !
 .ww__bhead { position: absolute; left: calc(var(--u) * 5.4); top: calc(var(--u) * 6); z-index: 1; }
 .ww__bname { font: 900 calc(var(--u) * 10)/0.85 var(--fd); text-transform: uppercase; white-space: nowrap; }
 .ww__bkind { margin-top: calc(var(--u) * 1); font: 600 calc(var(--u) * 2.7)/1.15 var(--fb); max-width: calc(var(--u) * var(--kw)); }
+/* name + note as a column on the left: the name breaks one word per line */
+.is-side .ww__bhead { width: calc(var(--u) * 41); }
+.is-side .ww__bname { white-space: normal; line-height: 0.9; }
+.is-side .ww__bkind { margin-top: calc(var(--u) * 2); }
 /* the note pinned at the right end of the name strip, always showing */
 .ww__note { position: absolute; left: calc(var(--u) * var(--nx)); top: calc(var(--u) * var(--ny)); width: calc(var(--u) * var(--nw)); min-height: calc(var(--u) * var(--nh)); margin: 0; display: grid; align-items: center;
   padding: calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 1.4); background: #ffd400; color: #0b0b0d;
@@ -315,5 +319,6 @@ html.ww-lock { overflow: hidden; }
   /* on the small wall only the names are big enough to read */
   .ww__bkind, .ww__note { display: none; }
   .ww__bname { font-size: calc(var(--u) * 15); }
+  .is-side .ww__bname { font-size: calc(var(--u) * 10.2); }
 }
 @media (prefers-reduced-motion: reduce) { .ww__sheet { transition: none; } }

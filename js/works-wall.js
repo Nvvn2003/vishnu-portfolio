@@ -65,6 +65,7 @@
     // WWF: a self-started concept campaign, not client work (the posters say so in their small print)
     G("wwf-candle-earth", 1493, 2000, "WWF Concept Campaign — Make a Wish. Quickly.", "Concept Poster"),
     G("wwf-matchsticks", 1493, 2000, "WWF Concept Campaign — It Only Takes One", "Concept Poster"),
+    G("wwf-hermit-crab", 1493, 2000, "WWF Concept Campaign — It's Not Fine", "Concept Poster"),
     G("wwf-melting-glacier", 1493, 2000, "WWF Concept Campaign — Melt Season", "Concept Poster"),
     G("wwf-forest-hourglass", 1493, 2000, "WWF Concept Campaign — Running Out", "Concept Poster"),
     G("wwf-moonlight", 1493, 2000, "WWF Concept Campaign — Night Shift, Earth Hour", "Concept Poster"),
@@ -81,7 +82,7 @@
      strongest image), then the posters, then the details. You only say what sits beside what:
      row(...) = side by side at one height, col(...) = stacked at one width, HEAD = the name + note strip.
      The sizes are solved so every outer edge lines up. A board is 100 units tall. */
-  const row = (...kids) => ({ kids, dir: "row" }), col = (...kids) => ({ kids, dir: "col" }), HEAD = { head: 20 };
+  const row = (...kids) => ({ kids, dir: "row" }), col = (...kids) => ({ kids, dir: "col" }), HEAD = { head: 20 }, SIDE = { side: 41 };   // SIDE = the name + note as a column on the left
   const BOARDS = [
     { name: "Leaf", kind: "Restaurant identity & menu system", note: "Branding and a full menu system for a South Indian meals restaurant.",
       grid: row(col(HEAD, "leaf-system"), col(row("leaf-cover", "leaf-alacarte", "leaf-drinks"), row("leaf-meals", "leaf-bill", "leaf-table-card"))) },
@@ -96,8 +97,8 @@
       grid: row(col(HEAD, "home8aura-logo"), col("poster-boy-ads", "ti-mockup", "missamma")) },
     { name: "BrainBots", kind: "Robotics education brand", note: "Signage, posters and workshops for a robotics brand.",
       grid: row(col(HEAD, "bb-robotic-arm"), col("bb-building-mockup", "demo-invite")) },
-    { name: "WWF Concept Campaign", kind: "Climate posters", note: "Five climate posters. A self-started concept, not affiliated with WWF.",
-      grid: row(col(HEAD, row("wwf-candle-earth", "wwf-matchsticks", "wwf-melting-glacier")), col("wwf-forest-hourglass", "wwf-moonlight")) },
+    { name: "WWF Concept Campaign", kind: "Environmental posters", note: "Six environmental posters. A self-started concept, not affiliated with WWF.",
+      grid: row(SIDE, col(row("wwf-candle-earth", "wwf-matchsticks", "wwf-hermit-crab"), row("wwf-melting-glacier", "wwf-forest-hourglass", "wwf-moonlight"))) }, /* all six the same size (his rule) */
     { name: "Content", kind: "Thumbnails & social ads", note: "Video and stream thumbnails, plus a social ad for an aquarium studio.",
       grid: col({ head: 16 }, row(col("atom-thumbnail", "nuke-mars-thumbnail"), col("ozone-thumbnail", row("fish-aqua", { note: 0.702 })))) /* every thumbnail the same size (his rule): none is the hero */ },
   ];
@@ -105,6 +106,7 @@
   // each part's width is a straight line of its height (w = a*h + b), so any nesting can be solved exactly
   const line = (n) => {
     if (typeof n === "string") { const w = byId.get(n); return { a: w.w / w.h, b: 0 }; }
+    if (n.side) return { a: 0, b: n.side };
     if (n.note) return { a: n.note, b: 0 };                                               // the note as a cell of the grid: width / height
     const gaps = GUT * (n.kids.length - 1);
     if (n.dir === "row") return n.kids.map(line).reduce((t, k) => ({ a: t.a + k.a, b: t.b + k.b }), { a: 0, b: gaps });
@@ -115,6 +117,7 @@
   const place = (n, x, y, w, h, b) => {
     if (typeof n === "string") return b.pieces.push({ id: n, x, y, w, h, r: LEAN[b.pieces.length % LEAN.length], z: 1 });
     if (n.head) return (b.strip = { x, y, w, h });
+    if (n.side) { b.side = true; b.strip = { x, y, w, h: 40 }; return (b.cell = { x: x + 0.6, y: y + 40, w: w - 3, h: 23 }); }
     if (n.note) return (b.cell = { x, y, w, h });
     n.kids.forEach((k) => {
       if (n.dir === "row") { const l = line(k), kw = l.a * h + l.b; place(k, x, y, kw, h, b); x += kw + GUT; }
@@ -135,14 +138,14 @@
     "QUINTET": [["quintet-keyvisual"], ["quintet-payday-vertical", "quintet-water"], ["quintet-lineup"], ["quintet-wardrobe"], ["quintet-earth", "quintet-fire"], ["quintet-air", "quintet-aether"], ["quintet-discovery", "quintet-payday-square"]],
     "Identities": [["home8aura-logo"], ["poster-boy-ads"], ["ti-mockup"], ["missamma"]],
     "BrainBots": [["bb-robotic-arm"], ["bb-building-mockup"], ["demo-invite"]],
-    "WWF Concept Campaign": [["wwf-candle-earth"], ["wwf-matchsticks", "wwf-melting-glacier"], ["wwf-forest-hourglass", "wwf-moonlight"]],
+    "WWF Concept Campaign": [["wwf-candle-earth", "wwf-matchsticks"], ["wwf-hermit-crab", "wwf-melting-glacier"], ["wwf-forest-hourglass", "wwf-moonlight"]],
     "Content": [["atom-thumbnail"], ["ozone-thumbnail"], ["nuke-mars-thumbnail"], ["fish-aqua"]],
   };
   /* how the projects sit together, by screen shape (names from BOARDS) */
   const ROWS = {
-    wide: [["Leaf", "WWF Concept Campaign", "BrainBots", "Istri Waala"], ["QUINTET", "Cutting Chai", "Content", "Identities"]],
+    wide: [["Leaf", "WWF Concept Campaign", "Content", "Istri Waala"], ["QUINTET", "Cutting Chai", "BrainBots", "Identities"]],
     square: [["Leaf", "Cutting Chai"], ["WWF Concept Campaign", "BrainBots", "Istri Waala"], ["QUINTET", "Identities", "Content"]],
-    tall: [["QUINTET", "Identities"], ["WWF Concept Campaign", "Istri Waala"], ["Leaf", "Content"], ["Cutting Chai", "BrainBots"]],
+    tall: [["QUINTET", "Istri Waala"], ["WWF Concept Campaign", "Identities"], ["Leaf", "Content"], ["Cutting Chai", "BrainBots"]],
   };
   /* each project's own colour, and the text colour that reads on it */
   const TONE = {
@@ -177,7 +180,7 @@
   const head = wall.parentElement.querySelector(".head");
   const boards = BOARDS.map((b, k) => {
     const el = document.createElement("article");
-    el.className = "ww__board";
+    el.className = "ww__board" + (b.side ? " is-side" : "");
     el.style.setProperty("--tone", TONE[b.name][0]); el.style.backgroundImage = BACK[b.name]; el.style.setProperty("--on-tone", TONE[b.name][1]);
     const at = b.cell || { x: b.strip.x + b.strip.w - b.nw, y: 6, w: b.nw, h: 17 };
     el.style.setProperty("--nx", at.x); el.style.setProperty("--ny", at.y); el.style.setProperty("--nw", at.w); el.style.setProperty("--nh", at.h);
