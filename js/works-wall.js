@@ -62,6 +62,12 @@
     G("bb-building-mockup", 2000, 1500, "BrainBots — Logo on Building Signage", "Branding"),
     G("demo-invite", 1410, 2000, "BrainBots — Summer Robotics Program Poster", "Print"),
     G("bb-robotic-arm", 2000, 2000, "BrainBots — Robotic Arm Workshop Poster", "Poster"),
+    // WWF: a self-started concept campaign, not client work (the posters say so in their small print)
+    G("wwf-candle-earth", 1493, 2000, "WWF Concept Campaign — Make a Wish. Quickly.", "Concept Poster"),
+    G("wwf-matchsticks", 1493, 2000, "WWF Concept Campaign — It Only Takes One", "Concept Poster"),
+    G("wwf-melting-glacier", 1493, 2000, "WWF Concept Campaign — Melt Season", "Concept Poster"),
+    G("wwf-forest-hourglass", 1493, 2000, "WWF Concept Campaign — Running Out", "Concept Poster"),
+    G("wwf-moonlight", 1493, 2000, "WWF Concept Campaign — Night Shift, Earth Hour", "Concept Poster"),
     // social and content
     G("nuke-mars-thumbnail", 1672, 941, "Nuke Mars — Video Thumbnail", "Content"),
     G("atom-thumbnail", 1820, 1024, "BGMI Live — Stream Thumbnail", "Content"),
@@ -90,6 +96,8 @@
       grid: row(col(HEAD, "home8aura-logo"), col("poster-boy-ads", "ti-mockup", "missamma")) },
     { name: "BrainBots", kind: "Robotics education brand", note: "Signage, posters and workshops for a robotics brand.",
       grid: row(col(HEAD, "bb-robotic-arm"), col("bb-building-mockup", "demo-invite")) },
+    { name: "WWF Concept Campaign", kind: "Climate posters", note: "Five climate posters. A self-started concept, not affiliated with WWF.",
+      grid: row(col(HEAD, row("wwf-candle-earth", "wwf-matchsticks", "wwf-melting-glacier")), col("wwf-forest-hourglass", "wwf-moonlight")) },
     { name: "Content", kind: "Thumbnails & social ads", note: "Video and stream thumbnails, plus a social ad for an aquarium studio.",
       grid: col({ head: 16 }, row(col("atom-thumbnail", "nuke-mars-thumbnail"), col("ozone-thumbnail", row("fish-aqua", { note: 0.702 })))) /* every thumbnail the same size (his rule): none is the hero */ },
   ];
@@ -127,18 +135,19 @@
     "QUINTET": [["quintet-keyvisual"], ["quintet-payday-vertical", "quintet-water"], ["quintet-lineup"], ["quintet-wardrobe"], ["quintet-earth", "quintet-fire"], ["quintet-air", "quintet-aether"], ["quintet-discovery", "quintet-payday-square"]],
     "Identities": [["home8aura-logo"], ["poster-boy-ads"], ["ti-mockup"], ["missamma"]],
     "BrainBots": [["bb-robotic-arm"], ["bb-building-mockup"], ["demo-invite"]],
+    "WWF Concept Campaign": [["wwf-candle-earth"], ["wwf-matchsticks", "wwf-melting-glacier"], ["wwf-forest-hourglass", "wwf-moonlight"]],
     "Content": [["atom-thumbnail"], ["ozone-thumbnail"], ["nuke-mars-thumbnail"], ["fish-aqua"]],
   };
   /* how the projects sit together, by screen shape (names from BOARDS) */
   const ROWS = {
-    wide: [["Leaf", "QUINTET", "Cutting Chai"], ["BrainBots", "Istri Waala", "Identities", "Content"]],
-    square: [["Leaf", "QUINTET"], ["Cutting Chai", "BrainBots"], ["Istri Waala", "Identities", "Content"]],
-    tall: [["QUINTET"], ["Leaf", "BrainBots"], ["Cutting Chai", "Istri Waala"], ["Identities", "Content"]],
+    wide: [["Leaf", "WWF Concept Campaign", "BrainBots", "Istri Waala"], ["QUINTET", "Cutting Chai", "Content", "Identities"]],
+    square: [["Leaf", "Cutting Chai"], ["WWF Concept Campaign", "BrainBots", "Istri Waala"], ["QUINTET", "Identities", "Content"]],
+    tall: [["QUINTET", "Identities"], ["WWF Concept Campaign", "Istri Waala"], ["Leaf", "Content"], ["Cutting Chai", "BrainBots"]],
   };
   /* each project's own colour, and the text colour that reads on it */
   const TONE = {
     "Leaf": ["#23513a", "#f3efe2"], "Cutting Chai": ["#14606a", "#fff3d6"], "Istri Waala": ["#a8272b", "#fff1d0"], "QUINTET": ["#2c3150", "#f1e9dc"],
-    "Identities": ["#e9e2d2", "#17161a"], "BrainBots": ["#8ccaf5", "#0b1c3d"], "Content": ["#5a2cb8", "#ffffff"],
+    "Identities": ["#e9e2d2", "#17161a"], "BrainBots": ["#8ccaf5", "#0b1c3d"], "Content": ["#5a2cb8", "#ffffff"], "WWF Concept Campaign": ["#0d3b66", "#f2f7fb"],
   };
   /* ---- the backdrop behind each project: a plain gradient in its own brand colours (his rule: no shapes or patterns) ---- */
   const glow = (at, light, from, to) => `radial-gradient(120% 130% at ${at}, ${light} 0%, transparent 62%), linear-gradient(135deg, ${from}, ${to})`;
@@ -149,9 +158,10 @@
     "QUINTET": glow("100% 100%", "#d58a63", "#1f2550", "#4a3566"),
     "Identities": glow("100% 100%", "#d9a273", "#f6f0e4", "#e6d6bd"),
     "BrainBots": glow("100% 100%", "#2f6fe0", "#c4e6ff", "#7dbcf5"),
+    "WWF Concept Campaign": glow("100% 100%", "#f07a2a", "#0a2540", "#12507a"),
     "Content": glow("100% 100%", "#ff4f8b", "#4a1fb8", "#7a2bd0"),
   };
-  const TILT = [-0.7, 0.5, 0.8, 0.6, -0.5, 0.7, -0.8];
+  const TILT = [-0.7, 0.5, 0.8, 0.6, -0.5, 0.7, -0.6, -0.8];
 
   // browsing order in the preview follows the boards as you see them
   const ORDER = BOARDS.flatMap((b) => b.pieces.map((pc) => byId.get(pc.id)));
@@ -280,7 +290,7 @@
     sheet.innerHTML = `<button type="button" class="ww__x" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
       <div class="ww__page"><h3>${b.name}</h3><p class="ww__pkind">${b.kind}</p><p class="ww__pnote">${b.note}</p>${PHONE[b.name].map((r) => `<div class="ww__prow">${r.map((id) => {
         const w = byId.get(id);
-        return `<button type="button" class="ww__print" data-i="${ORDER.indexOf(w)}" style="flex:${ratio(w).toFixed(4)} 1 0;background-image:url(${tileSrc(w)})" aria-label="Open ${w.title}"><img src="${tileSrc(w).replace("/tile/", "/zoom/")}" width="${w.w}" height="${w.h}" alt="" decoding="async"></button>`;
+        return `<button type="button" class="ww__print" data-i="${ORDER.indexOf(w)}" style="flex:${(ratio(w) * 10).toFixed(3)} 1 0;background-image:url(${tileSrc(w)})" aria-label="Open ${w.title}"><img src="${tileSrc(w).replace("/tile/", "/zoom/")}" width="${w.w}" height="${w.h}" alt="" decoding="async"></button>`;
       }).join("")}</div>`).join("")}</div>`;
     sheet.scrollTop = 0;
     if (!was) sheet.focus({ preventScroll: true });
